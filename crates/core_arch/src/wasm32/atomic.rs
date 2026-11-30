@@ -20,9 +20,20 @@ unsafe extern "llvm-intrinsic" {
 /// thread will be blocked for, if it blocks. If the timeout is negative then
 /// the calling thread will be blocked forever.
 ///
-/// The calling thread can only be woken up with a call to the `wake` intrinsic
+/// The calling thread can only be woken up with a call to the `memory_atomic_notify` intrinsic
 /// once it has been blocked. Changing the memory behind `ptr` will not wake
 /// the thread once it's blocked.
+///
+/// # Safety
+///
+/// Behavior is undefined if any of the following conditions are violated:
+///
+/// * `ptr` must be [valid] for reads of 4 bytes.
+/// * `ptr` must be aligned to 4 bytes.
+/// * The memory pointed to by `ptr` must be properly initialized as an `i32`.
+/// * You must adhere to the [Memory model for atomic accesses]. In particular, it is not
+///   allowed to mix conflicting atomic and non-atomic accesses, or atomic accesses of different
+///   sizes, without synchronization.
 ///
 /// # Return value
 ///
@@ -32,6 +43,8 @@ unsafe extern "llvm-intrinsic" {
 /// * 2 - the thread blocked, but the timeout expired.
 ///
 /// [instr]: https://webassembly.github.io/threads/core/syntax/instructions.html#syntax-instr-atomic-memory
+/// [valid]: core::ptr#safety
+/// [Memory model for atomic accesses]: core::sync::atomic#memory-model-for-atomic-accesses
 #[inline]
 #[cfg_attr(test, assert_instr(memory.atomic.wait32))]
 #[target_feature(enable = "atomics")]
@@ -51,9 +64,20 @@ pub unsafe fn memory_atomic_wait32(ptr: *mut i32, expression: i32, timeout_ns: i
 /// thread will be blocked for, if it blocks. If the timeout is negative then
 /// the calling thread will be blocked forever.
 ///
-/// The calling thread can only be woken up with a call to the `wake` intrinsic
+/// The calling thread can only be woken up with a call to the `memory_atomic_notify` intrinsic
 /// once it has been blocked. Changing the memory behind `ptr` will not wake
 /// the thread once it's blocked.
+///
+/// # Safety
+///
+/// Behavior is undefined if any of the following conditions are violated:
+///
+/// * `ptr` must be [valid] for reads of 8 bytes.
+/// * `ptr` must be aligned to 8 bytes.
+/// * The memory pointed to by `ptr` must be properly initialized as an `i64`.
+/// * You must adhere to the [Memory model for atomic accesses]. In particular, it is not
+///   allowed to mix conflicting atomic and non-atomic accesses, or atomic accesses of different
+///   sizes, without synchronization.
 ///
 /// # Return value
 ///
@@ -63,6 +87,8 @@ pub unsafe fn memory_atomic_wait32(ptr: *mut i32, expression: i32, timeout_ns: i
 /// * 2 - the thread blocked, but the timeout expired.
 ///
 /// [instr]: https://webassembly.github.io/threads/core/syntax/instructions.html#syntax-instr-atomic-memory
+/// [valid]: core::ptr#safety
+/// [Memory model for atomic accesses]: core::sync::atomic#memory-model-for-atomic-accesses
 #[inline]
 #[cfg_attr(test, assert_instr(memory.atomic.wait64))]
 #[target_feature(enable = "atomics")]
@@ -75,17 +101,25 @@ pub unsafe fn memory_atomic_wait64(ptr: *mut i64, expression: i64, timeout_ns: i
 /// Corresponding intrinsic to wasm's [`memory.atomic.notify` instruction][instr]
 ///
 /// This function will notify a number of threads blocked on the address
-/// indicated by `ptr`. Threads previously blocked with the `i32_atomic_wait`
-/// and `i64_atomic_wait` functions above will be woken up.
+/// indicated by `ptr`. Threads previously blocked with the `memory_atomic_wait32`
+/// and `memory_atomic_wait64` functions above will be woken up.
 ///
 /// The `waiters` argument indicates how many waiters should be woken up (a
 /// maximum). If the value is zero no waiters are woken up.
+///
+/// # Safety
+///
+/// Behavior is undefined if any of the following conditions are violated:
+///
+/// * `ptr` must be [valid] for a 4-byte access.
+/// * `ptr` must be aligned to 4 bytes.
 ///
 /// # Return value
 ///
 /// Returns the number of waiters which were actually notified.
 ///
 /// [instr]: https://webassembly.github.io/threads/core/syntax/instructions.html#syntax-instr-atomic-memory
+/// [valid]: core::ptr#safety
 #[inline]
 #[cfg_attr(test, assert_instr(memory.atomic.notify))]
 #[target_feature(enable = "atomics")]
