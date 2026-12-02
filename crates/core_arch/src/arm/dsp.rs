@@ -71,7 +71,7 @@ unsafe extern "llvm-intrinsic" {
 ///
 /// Returns the equivalent of a\[0\] * b\[0\]
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smulbb))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smulbb(a: i32, b: i32) -> i32 {
@@ -82,7 +82,7 @@ pub unsafe fn __smulbb(a: i32, b: i32) -> i32 {
 ///
 /// Returns the equivalent of a\[0\] * b\[1\]
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smultb))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smultb(a: i32, b: i32) -> i32 {
@@ -93,7 +93,7 @@ pub unsafe fn __smultb(a: i32, b: i32) -> i32 {
 ///
 /// Returns the equivalent of a\[1\] * b\[0\]
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smulbt))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smulbt(a: i32, b: i32) -> i32 {
@@ -104,7 +104,7 @@ pub unsafe fn __smulbt(a: i32, b: i32) -> i32 {
 ///
 /// Returns the equivalent of a\[1\] * b\[1\]
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smultt))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smultt(a: i32, b: i32) -> i32 {
@@ -116,7 +116,7 @@ pub unsafe fn __smultt(a: i32, b: i32) -> i32 {
 /// Multiplies the 32-bit signed first operand with the low halfword
 /// (as a 16-bit signed integer) of the second operand.
 /// Return the top 32 bits of the 48-bit product
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smulwb))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smulwb(a: i32, b: i32) -> i32 {
@@ -128,7 +128,7 @@ pub unsafe fn __smulwb(a: i32, b: i32) -> i32 {
 /// Multiplies the 32-bit signed first operand with the high halfword
 /// (as a 16-bit signed integer) of the second operand.
 /// Return the top 32 bits of the 48-bit product
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smulwt))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smulwt(a: i32, b: i32) -> i32 {
@@ -139,7 +139,7 @@ pub unsafe fn __smulwt(a: i32, b: i32) -> i32 {
 ///
 /// Returns the 32-bit saturating signed equivalent of a + b.
 /// Sets the Q flag if saturation occurs.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qadd))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qadd(a: i32, b: i32) -> i32 {
@@ -150,7 +150,7 @@ pub unsafe fn __qadd(a: i32, b: i32) -> i32 {
 ///
 /// Returns the 32-bit saturating signed equivalent of a - b.
 /// Sets the Q flag if saturation occurs.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qsub))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qsub(a: i32, b: i32) -> i32 {
@@ -161,7 +161,7 @@ pub unsafe fn __qsub(a: i32, b: i32) -> i32 {
 ///
 /// Returns the 32-bit saturating signed equivalent of a + a
 /// Sets the Q flag if saturation occurs.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qadd))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qdbl(a: i32) -> i32 {
@@ -173,7 +173,7 @@ pub unsafe fn __qdbl(a: i32) -> i32 {
 /// Returns the equivalent of a\[0\] * b\[0\] + c
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
 /// Sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlabb))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlabb(a: i32, b: i32, c: i32) -> i32 {
@@ -185,7 +185,7 @@ pub unsafe fn __smlabb(a: i32, b: i32, c: i32) -> i32 {
 /// Returns the equivalent of a\[0\] * b\[1\] + c
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
 /// Sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlabt))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlabt(a: i32, b: i32, c: i32) -> i32 {
@@ -197,7 +197,7 @@ pub unsafe fn __smlabt(a: i32, b: i32, c: i32) -> i32 {
 /// Returns the equivalent of a\[1\] * b\[0\] + c
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
 /// Sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlatb))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlatb(a: i32, b: i32, c: i32) -> i32 {
@@ -209,7 +209,7 @@ pub unsafe fn __smlatb(a: i32, b: i32, c: i32) -> i32 {
 /// Returns the equivalent of a\[1\] * b\[1\] + c
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
 /// Sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlatt))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlatt(a: i32, b: i32, c: i32) -> i32 {
@@ -221,7 +221,7 @@ pub unsafe fn __smlatt(a: i32, b: i32, c: i32) -> i32 {
 /// Returns the equivalent of (a * b\[0\] + (c << 16)) >> 16
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
 /// Sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlawb))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlawb(a: i32, b: i32, c: i32) -> i32 {
@@ -233,7 +233,7 @@ pub unsafe fn __smlawb(a: i32, b: i32, c: i32) -> i32 {
 /// Returns the equivalent of (a * b\[1\] + (c << 16)) >> 16
 /// where \[0\] is the lower 16 bits and \[1\] is the upper 16 bits.
 /// Sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlawt))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlawt(a: i32, b: i32, c: i32) -> i32 {
