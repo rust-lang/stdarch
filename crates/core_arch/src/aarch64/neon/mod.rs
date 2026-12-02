@@ -94,7 +94,7 @@ macro_rules! shift_right_and_insert {
 pub(crate) use shift_right_and_insert;
 
 /// Load multiple single-element structures to one, two, three, or four registers
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(ldr))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -103,7 +103,7 @@ pub unsafe fn vld1_dup_f64(ptr: *const f64) -> float64x1_t {
 }
 
 /// Load multiple single-element structures to one, two, three, or four registers
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(ld1r))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -113,7 +113,7 @@ pub unsafe fn vld1q_dup_f64(ptr: *const f64) -> float64x2_t {
 }
 
 /// Load one single-element structure to one lane of one register.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[rustc_legacy_const_generics(2)]
 #[cfg_attr(test, assert_instr(ldr, LANE = 0))]
@@ -124,7 +124,7 @@ pub unsafe fn vld1_lane_f64<const LANE: i32>(ptr: *const f64, src: float64x1_t) 
 }
 
 /// Load one single-element structure to one lane of one register.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[rustc_legacy_const_generics(2)]
 #[cfg_attr(test, assert_instr(ld1, LANE = 1))]
@@ -137,7 +137,7 @@ pub unsafe fn vld1q_lane_f64<const LANE: i32>(ptr: *const f64, src: float64x2_t)
 /// Bitwise Select instructions. This instruction sets each bit in the destination SIMD&FP register
 /// to the corresponding bit from the first source SIMD&FP register when the original
 /// destination bit was 1, otherwise from the second source SIMD&FP register.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(bsl))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -151,7 +151,7 @@ pub fn vbsl_f64(a: uint64x1_t, b: float64x1_t, c: float64x1_t) -> float64x1_t {
     }
 }
 /// Bitwise Select.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(bsl))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -160,7 +160,7 @@ pub fn vbsl_p64(a: poly64x1_t, b: poly64x1_t, c: poly64x1_t) -> poly64x1_t {
     unsafe { simd_or(simd_and(a, b), simd_and(simd_xor(a, transmute(not)), c)) }
 }
 /// Bitwise Select. (128-bit)
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(bsl))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -174,7 +174,7 @@ pub fn vbslq_f64(a: uint64x2_t, b: float64x2_t, c: float64x2_t) -> float64x2_t {
     }
 }
 /// Bitwise Select. (128-bit)
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(bsl))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -184,7 +184,7 @@ pub fn vbslq_p64(a: poly64x2_t, b: poly64x2_t, c: poly64x2_t) -> poly64x2_t {
 }
 
 /// Vector add.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(fadd))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -193,7 +193,7 @@ pub fn vadd_f64(a: float64x1_t, b: float64x1_t) -> float64x1_t {
 }
 
 /// Vector add.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(fadd))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -202,7 +202,7 @@ pub fn vaddq_f64(a: float64x2_t, b: float64x2_t) -> float64x2_t {
 }
 
 /// Vector add.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(add))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -211,7 +211,7 @@ pub fn vadd_s64(a: int64x1_t, b: int64x1_t) -> int64x1_t {
 }
 
 /// Vector add.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(add))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -220,7 +220,7 @@ pub fn vadd_u64(a: uint64x1_t, b: uint64x1_t) -> uint64x1_t {
 }
 
 /// Vector add.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(add))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -229,7 +229,7 @@ pub fn vaddd_s64(a: i64, b: i64) -> i64 {
 }
 
 /// Vector add.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(add))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -238,7 +238,7 @@ pub fn vaddd_u64(a: u64, b: u64) -> u64 {
 }
 
 /// Extract vector from pair of vectors
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 0))]
 #[rustc_legacy_const_generics(2)]
@@ -249,7 +249,7 @@ pub fn vext_p64<const N: i32>(a: poly64x1_t, _b: poly64x1_t) -> poly64x1_t {
 }
 
 /// Extract vector from pair of vectors
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 0))]
 #[rustc_legacy_const_generics(2)]
@@ -260,7 +260,7 @@ pub fn vext_f64<const N: i32>(a: float64x1_t, _b: float64x1_t) -> float64x1_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(fmov))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -269,7 +269,7 @@ pub fn vdup_n_p64(value: p64) -> poly64x1_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -278,7 +278,7 @@ pub fn vdup_n_f64(value: f64) -> float64x1_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(dup))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -287,7 +287,7 @@ pub fn vdupq_n_p64(value: p64) -> poly64x2_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(dup))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -296,7 +296,7 @@ pub fn vdupq_n_f64(value: f64) -> float64x2_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(fmov))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -305,7 +305,7 @@ pub fn vmov_n_p64(value: p64) -> poly64x1_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -314,7 +314,7 @@ pub fn vmov_n_f64(value: f64) -> float64x1_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(dup))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -323,7 +323,7 @@ pub fn vmovq_n_p64(value: p64) -> poly64x2_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(dup))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -332,7 +332,7 @@ pub fn vmovq_n_f64(value: f64) -> float64x2_t {
 }
 
 /// Duplicate vector element to vector or scalar
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[rustc_legacy_const_generics(1)]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
@@ -346,7 +346,7 @@ pub fn vget_lane_f64<const IMM5: i32>(v: float64x1_t) -> f64 {
 }
 
 /// Shift left
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 2))]
 #[rustc_legacy_const_generics(1)]
@@ -357,7 +357,7 @@ pub fn vshld_n_s64<const N: i32>(a: i64) -> i64 {
 }
 
 /// Shift left
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 2))]
 #[rustc_legacy_const_generics(1)]
@@ -368,7 +368,7 @@ pub fn vshld_n_u64<const N: i32>(a: u64) -> u64 {
 }
 
 /// Signed shift right
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 2))]
 #[rustc_legacy_const_generics(1)]
@@ -380,7 +380,7 @@ pub fn vshrd_n_s64<const N: i32>(a: i64) -> i64 {
 }
 
 /// Unsigned shift right
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 2))]
 #[rustc_legacy_const_generics(1)]
@@ -396,7 +396,7 @@ pub fn vshrd_n_u64<const N: i32>(a: u64) -> u64 {
 }
 
 /// Signed shift right and accumulate
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 2))]
 #[rustc_legacy_const_generics(2)]
@@ -407,7 +407,7 @@ pub fn vsrad_n_s64<const N: i32>(a: i64, b: i64) -> i64 {
 }
 
 /// Unsigned shift right and accumulate
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(nop, N = 2))]
 #[rustc_legacy_const_generics(2)]

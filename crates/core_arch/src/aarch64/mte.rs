@@ -31,7 +31,7 @@ unsafe extern "llvm-intrinsic" {
 /// has been appropriately tagged with `__arm_mte_set_tag`. If using that intrinsic
 /// on the provided pointer is itself invalid, then it will be permanently invalid
 /// and Undefined Behavior to dereference it.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "mte")]
 #[unstable(feature = "stdarch_aarch64_mte", issue = "129010")]
 pub unsafe fn __arm_mte_create_random_tag<T>(src: *const T, mask: u64) -> *const T {
@@ -47,7 +47,7 @@ pub unsafe fn __arm_mte_create_random_tag<T>(src: *const T, mask: u64) -> *const
 /// outside of the valid 16 tags.
 ///
 /// SAFETY: See `__arm_mte_create_random_tag`.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "mte")]
 #[unstable(feature = "stdarch_aarch64_mte", issue = "129010")]
 pub unsafe fn __arm_mte_increment_tag<const OFFSET: i64, T>(src: *const T) -> *const T {
@@ -62,7 +62,7 @@ pub unsafe fn __arm_mte_increment_tag<const OFFSET: i64, T>(src: *const T) -> *c
 ///
 /// Adds the logical tag stored in `src` to the set in `excluded`, and returns
 /// the result.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "mte")]
 #[unstable(feature = "stdarch_aarch64_mte", issue = "129010")]
 pub unsafe fn __arm_mte_exclude_tag<T>(src: *const T, excluded: u64) -> u64 {
@@ -76,7 +76,7 @@ pub unsafe fn __arm_mte_exclude_tag<T>(src: *const T, excluded: u64) -> u64 {
 ///
 /// SAFETY: `tag_address` must be 16-byte aligned. The tag will apply to the
 /// entire 16-byte memory granule.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "mte")]
 #[unstable(feature = "stdarch_aarch64_mte", issue = "129010")]
 pub unsafe fn __arm_mte_set_tag<T>(tag_address: *const T) {
@@ -88,7 +88,7 @@ pub unsafe fn __arm_mte_set_tag<T>(tag_address: *const T) {
 ///
 /// `address`: A pointer containing an address from which allocation tag memory
 ///            is read. This does not need to be 16-byte aligned.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "mte")]
 #[unstable(feature = "stdarch_aarch64_mte", issue = "129010")]
 pub unsafe fn __arm_mte_get_tag<T>(address: *const T) -> *const T {
@@ -97,7 +97,7 @@ pub unsafe fn __arm_mte_get_tag<T>(address: *const T) -> *const T {
 
 /// Calculate the difference between the address parts of two pointers, ignoring
 /// the tags, and sign-extending the result.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "mte")]
 #[unstable(feature = "stdarch_aarch64_mte", issue = "129010")]
 pub unsafe fn __arm_mte_ptrdiff<T, U>(a: *const T, b: *const U) -> i64 {
