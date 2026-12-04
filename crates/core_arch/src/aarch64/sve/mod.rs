@@ -30,7 +30,7 @@ pub(super) trait SveInto<T>: Sized {
 }
 
 impl<T> SveInto<T> for T {
-    #[inline]
+    #[inline(always)]
     #[target_feature(enable = "sve")]
     unsafe fn sve_into(self) -> T {
         self
@@ -79,7 +79,7 @@ macro_rules! impl_sign_conversions_sv {
         impl AsUnsigned for $signed {
             type Unsigned = $unsigned;
 
-            #[inline]
+            #[inline(always)]
             #[target_feature(enable = "sve")]
             unsafe fn as_unsigned(self) -> $unsigned {
                 transmute_unchecked(self)
@@ -89,7 +89,7 @@ macro_rules! impl_sign_conversions_sv {
         impl AsSigned for $unsigned {
             type Signed = $signed;
 
-            #[inline]
+            #[inline(always)]
             #[target_feature(enable = "sve")]
             unsafe fn as_signed(self) -> $signed {
                 transmute_unchecked(self)
@@ -103,7 +103,7 @@ macro_rules! impl_sign_conversions {
         impl AsUnsigned for $signed {
             type Unsigned = $unsigned;
 
-            #[inline]
+            #[inline(always)]
             #[target_feature(enable = "sve")]
             unsafe fn as_unsigned(self) -> $unsigned {
                 transmute(self)
@@ -113,7 +113,7 @@ macro_rules! impl_sign_conversions {
         impl AsSigned for $unsigned {
             type Signed = $signed;
 
-            #[inline]
+            #[inline(always)]
             #[target_feature(enable = "sve")]
             unsafe fn as_signed(self) -> $signed {
                 transmute(self)
@@ -135,7 +135,7 @@ macro_rules! impl_internal_sve_predicate {
         }
 
         impl SveInto<svbool_t> for $name {
-            #[inline]
+            #[inline(always)]
             #[target_feature(enable = "sve")]
             unsafe fn sve_into(self) -> svbool_t {
                 #[allow(improper_ctypes)]
@@ -152,7 +152,7 @@ macro_rules! impl_internal_sve_predicate {
 
         #[unstable(feature = "stdarch_aarch64_sve", issue = "145052")]
         impl SveInto<$name> for svbool_t {
-            #[inline]
+            #[inline(always)]
             #[target_feature(enable = "sve")]
             unsafe fn sve_into(self) -> $name {
                 #[allow(improper_ctypes)]
