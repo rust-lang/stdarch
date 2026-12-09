@@ -89,6 +89,10 @@ case ${TARGET} in
 
 esac
 
+if [ "$FORCE_INTRINSIC_FALLBACK" = "1" ]; then
+    RUNTIME_RUSTFLAGS="${RUNTIME_RUSTFLAGS} -Zforce-intrinsic-fallback"
+fi
+
 case "${TARGET}" in
     x86_64-unknown-linux-gnu*)
         env -u CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER \

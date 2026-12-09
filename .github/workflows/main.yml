@@ -292,6 +292,7 @@ jobs:
           - riscv32gc-unknown-linux-gnu
           - x86_64-unknown-linux-gnu
         profile: [dev, release]
+        force_intrinsic_fallback: [0, 1]
         cc: [clang, gcc]
         include:
           - target: aarch64_be-unknown-linux-gnu
@@ -307,6 +308,10 @@ jobs:
         exclude:
           - target: armv7-unknown-linux-gnueabihf
             cc: gcc
+          - force_intrinsic_fallback: 1
+            cc: gcc
+          - force_intrinsic_fallback: 1
+            profile: dev
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Install Rust
@@ -327,6 +332,7 @@ jobs:
         if: ${{ !startsWith(matrix.target, 'thumb') }}
         env:
           TARGET: ${{ matrix.target }}
+          FORCE_INTRINSIC_FALLBACK: ${{ matrix.force_intrinsic_fallback }}
 
   # Check that the generated files agree with the checked-in versions.
   check-stdarch-gen:
