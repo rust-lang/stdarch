@@ -45,6 +45,10 @@ types! {
     pub struct vector_bool_int(4 x i32);
     /// PowerPC-specific 128-bit wide vector of four packed `f32`
     pub struct vector_float(4 x f32);
+    /// PowerPC-specific 128-bit wide vector of two packed `i64`
+    pub struct vector_signed_long(2 x i64);
+    /// PowerPC-specific 128-bit wide vector of two packed `u64`
+    pub struct vector_unsigned_long(2 x u64);
 }
 
 #[unstable(feature = "stdarch_powerpc", issue = "111145")]
@@ -3227,6 +3231,7 @@ mod sealed {
     test_impl! { vec_vcntlzb(a: vector_signed_char) -> vector_signed_char [simd_ctlz, vclzb] }
     test_impl! { vec_vcntlzh(a: vector_signed_short) -> vector_signed_short [simd_ctlz, vclzh] }
     test_impl! { vec_vcntlzw(a: vector_signed_int) -> vector_signed_int [simd_ctlz, vclzw] }
+    test_impl! { vec_vcntlzd(a: vector_signed_long) -> vector_signed_long [simd_ctlz, vclzd] }
 
     #[unstable(feature = "stdarch_powerpc", issue = "111145")]
     pub trait VectorCntlz {
@@ -3238,7 +3243,7 @@ mod sealed {
             #[unstable(feature = "stdarch_powerpc", issue = "111145")]
             impl VectorCntlz for $a {
                 #[inline]
-                #[target_feature(enable = "altivec")]
+                #[target_feature(enable = "power8-altivec")]
                 unsafe fn vec_cntlz(self) -> Self {
                     transmute($fun(transmute(self)))
                 }
@@ -3252,6 +3257,8 @@ mod sealed {
     impl_vec_cntlz! { vec_vcntlzh(vector_unsigned_short) }
     impl_vec_cntlz! { vec_vcntlzw(vector_signed_int) }
     impl_vec_cntlz! { vec_vcntlzw(vector_unsigned_int) }
+    impl_vec_cntlz! { vec_vcntlzd(vector_signed_long) }
+    impl_vec_cntlz! { vec_vcntlzd(vector_unsigned_long) }
 
     macro_rules! impl_vrl {
         ($fun:ident $ty:ident) => {
@@ -4704,7 +4711,7 @@ pub unsafe fn vec_any_numeric(a: vector_float) -> bool {
 /// The value of each element of r is set to the number of leading zeros of the
 /// corresponding element of a.
 #[inline]
-#[target_feature(enable = "altivec")]
+#[target_feature(enable = "power8-altivec")]
 #[unstable(feature = "stdarch_powerpc", issue = "111145")]
 pub unsafe fn vec_cntlz<T>(a: T) -> T
 where
