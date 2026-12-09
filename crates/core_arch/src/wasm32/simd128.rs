@@ -4259,7 +4259,7 @@ pub fn f32x4_demote_f64x2_zero(a: v128) -> v128 {
 #[inline]
 #[cfg_attr(test, assert_instr(f64x2.promote_low_f32x4))]
 #[target_feature(enable = "simd128")]
-#[doc(alias("f32x4.promote_low_f32x4"))]
+#[doc(alias("f64x2.promote_low_f32x4"))]
 #[stable(feature = "wasm_simd", since = "1.54.0")]
 pub fn f64x2_promote_low_f32x4(a: v128) -> v128 {
     unsafe {
