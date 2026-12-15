@@ -37,6 +37,7 @@ run() {
       --env RUSTFLAGS \
       --env CARGO_UNSTABLE_BUILD_STD \
       --env TEST_SAMPLE_INTRINSICS_PERCENTAGE \
+      --env FORCE_INTRINSIC_FALLBACK \
       --volume "${HOME}/.cargo":/cargo \
       --volume "$(rustc --print sysroot)":/rust:ro \
       --volume "$(pwd)":/checkout:ro \
