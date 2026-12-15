@@ -461,6 +461,60 @@ mod tests {
     }
 
     #[simd_test(enable = "neon")]
+    fn test_vld2q_dup_s64() {
+        let data: [i64; 2] = [10, 20];
+        let r = unsafe { vld2q_dup_s64(data.as_ptr()) };
+        assert_eq!(i64x2::from(r.0), i64x2::new(10, 10));
+        assert_eq!(i64x2::from(r.1), i64x2::new(20, 20));
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vld2q_dup_u64() {
+        let data: [u64; 2] = [10, 20];
+        let r = unsafe { vld2q_dup_u64(data.as_ptr()) };
+        assert_eq!(u64x2::from(r.0), u64x2::new(10, 10));
+        assert_eq!(u64x2::from(r.1), u64x2::new(20, 20));
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vld3q_dup_s64() {
+        let data: [i64; 3] = [10, 20, 30];
+        let r = unsafe { vld3q_dup_s64(data.as_ptr()) };
+        assert_eq!(i64x2::from(r.0), i64x2::new(10, 10));
+        assert_eq!(i64x2::from(r.1), i64x2::new(20, 20));
+        assert_eq!(i64x2::from(r.2), i64x2::new(30, 30));
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vld3q_dup_u64() {
+        let data: [u64; 3] = [10, 20, 30];
+        let r = unsafe { vld3q_dup_u64(data.as_ptr()) };
+        assert_eq!(u64x2::from(r.0), u64x2::new(10, 10));
+        assert_eq!(u64x2::from(r.1), u64x2::new(20, 20));
+        assert_eq!(u64x2::from(r.2), u64x2::new(30, 30));
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vld4q_dup_s64() {
+        let data: [i64; 4] = [10, 20, 30, 40];
+        let r = unsafe { vld4q_dup_s64(data.as_ptr()) };
+        assert_eq!(i64x2::from(r.0), i64x2::new(10, 10));
+        assert_eq!(i64x2::from(r.1), i64x2::new(20, 20));
+        assert_eq!(i64x2::from(r.2), i64x2::new(30, 30));
+        assert_eq!(i64x2::from(r.3), i64x2::new(40, 40));
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vld4q_dup_u64() {
+        let data: [u64; 4] = [10, 20, 30, 40];
+        let r = unsafe { vld4q_dup_u64(data.as_ptr()) };
+        assert_eq!(u64x2::from(r.0), u64x2::new(10, 10));
+        assert_eq!(u64x2::from(r.1), u64x2::new(20, 20));
+        assert_eq!(u64x2::from(r.2), u64x2::new(30, 30));
+        assert_eq!(u64x2::from(r.3), u64x2::new(40, 40));
+    }
+
+    #[simd_test(enable = "neon")]
     fn test_vaddd_s64() {
         let a = 1_i64;
         let b = 8_i64;
