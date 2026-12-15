@@ -20,10 +20,6 @@ types! {
     #![unstable(feature = "stdarch_powerpc", issue = "111145")]
 
     // pub struct vector_Float16 = f16x8;
-    /// PowerPC-specific 128-bit wide vector of two packed `i64`
-    pub struct vector_signed_long(2 x i64);
-    /// PowerPC-specific 128-bit wide vector of two packed `u64`
-    pub struct vector_unsigned_long(2 x u64);
     /// PowerPC-specific 128-bit wide vector mask of two `i64`
     pub struct vector_bool_long(2 x i64);
     /// PowerPC-specific 128-bit wide vector of two packed `f64`
