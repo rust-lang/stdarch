@@ -206,24 +206,6 @@ pub fn vaddq_f64(a: float64x2_t, b: float64x2_t) -> float64x2_t {
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(add))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
-pub fn vadd_s64(a: int64x1_t, b: int64x1_t) -> int64x1_t {
-    unsafe { simd_add(a, b) }
-}
-
-/// Vector add.
-#[inline]
-#[target_feature(enable = "neon")]
-#[cfg_attr(test, assert_instr(add))]
-#[stable(feature = "neon_intrinsics", since = "1.59.0")]
-pub fn vadd_u64(a: uint64x1_t, b: uint64x1_t) -> uint64x1_t {
-    unsafe { simd_add(a, b) }
-}
-
-/// Vector add.
-#[inline]
-#[target_feature(enable = "neon")]
-#[cfg_attr(test, assert_instr(add))]
-#[stable(feature = "neon_intrinsics", since = "1.59.0")]
 pub fn vaddd_s64(a: i64, b: i64) -> i64 {
     a.wrapping_add(b)
 }
@@ -439,24 +421,6 @@ mod tests {
         let b = f64x2::new(8., 7.);
         let e = f64x2::new(9., 9.);
         let r = f64x2::from(vaddq_f64(a.into(), b.into()));
-        assert_eq!(r, e);
-    }
-
-    #[simd_test(enable = "neon")]
-    fn test_vadd_s64() {
-        let a = i64x1::from_array([1]);
-        let b = i64x1::from_array([8]);
-        let e = i64x1::from_array([9]);
-        let r = i64x1::from(vadd_s64(a.into(), b.into()));
-        assert_eq!(r, e);
-    }
-
-    #[simd_test(enable = "neon")]
-    fn test_vadd_u64() {
-        let a = u64x1::from_array([1]);
-        let b = u64x1::from_array([8]);
-        let e = u64x1::from_array([9]);
-        let r = u64x1::from(vadd_u64(a.into(), b.into()));
         assert_eq!(r, e);
     }
 
