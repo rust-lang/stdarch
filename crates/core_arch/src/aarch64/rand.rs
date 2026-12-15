@@ -18,7 +18,7 @@ unsafe extern "llvm-intrinsic" {
 /// zero. If the implementation could not generate a random number within a reasonable
 /// period of time the object pointed to by the input is set to zero and a non-zero value
 /// is returned.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "rand")]
 #[cfg_attr(test, assert_instr(mrs))]
 #[unstable(feature = "stdarch_aarch64_rand", issue = "153514")]
@@ -32,7 +32,7 @@ pub unsafe fn __rndr(value: *mut u64) -> i32 {
 /// the object pointed to by the argument and returns zero. If the implementation could
 /// not generate a random number within a reasonable period of time the object pointed
 /// to by the input is set to zero and a non-zero value is returned.
-#[inline]
+#[inline(always)]
 #[target_feature(enable = "rand")]
 #[cfg_attr(test, assert_instr(mrs))]
 #[unstable(feature = "stdarch_aarch64_rand", issue = "153514")]

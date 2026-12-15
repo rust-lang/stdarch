@@ -172,7 +172,7 @@ unsafe extern "llvm-intrinsic" {
 /// res\[1\] = a\[1\] + b\[1\]
 /// res\[2\] = a\[2\] + b\[2\]
 /// res\[3\] = a\[3\] + b\[3\]
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qadd8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qadd8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
@@ -187,7 +187,7 @@ pub unsafe fn __qadd8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
 /// res\[1\] = a\[1\] - b\[1\]
 /// res\[2\] = a\[2\] - b\[2\]
 /// res\[3\] = a\[3\] - b\[3\]
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qsub8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qsub8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
@@ -200,7 +200,7 @@ pub unsafe fn __qsub8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
 ///
 /// res\[0\] = a\[0\] - b\[0\]
 /// res\[1\] = a\[1\] - b\[1\]
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qsub16))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qsub16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -213,7 +213,7 @@ pub unsafe fn __qsub16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 ///
 /// res\[0\] = a\[0\] + b\[0\]
 /// res\[1\] = a\[1\] + b\[1\]
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qadd16))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qadd16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -224,7 +224,7 @@ pub unsafe fn __qadd16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 ///
 /// res\[0\] = a\[0\] - b\[1\]
 /// res\[1\] = a\[1\] + b\[0\]
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qasx))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qasx(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -235,7 +235,7 @@ pub unsafe fn __qasx(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 ///
 /// res\[0\] = a\[0\] + b\[1\]
 /// res\[1\] = a\[1\] - b\[0\]
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(qsax))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __qsax(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -248,7 +248,7 @@ pub unsafe fn __qsax(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 /// res\[1\] = a\[1\] + b\[0\]
 ///
 /// and the GE bits of the APSR are set.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(sadd16))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __sadd16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -263,7 +263,7 @@ pub unsafe fn __sadd16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 /// res\[3\] = a\[3\] + b\[3\]
 ///
 /// and the GE bits of the APSR are set.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(sadd8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __sadd8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
@@ -275,7 +275,7 @@ pub unsafe fn __sadd8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
 ///
 /// Returns the 16-bit signed equivalent of
 /// res = a\[0\] * b\[0\] + a\[1\] * b\[1\] + c
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlad))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlad(a: int16x2_t, b: int16x2_t, c: i32) -> i32 {
@@ -287,7 +287,7 @@ pub unsafe fn __smlad(a: int16x2_t, b: int16x2_t, c: i32) -> i32 {
 ///
 /// Returns the 16-bit signed equivalent of
 /// res = a\[0\] * b\[0\] - a\[1\] * b\[1\] + c
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smlsd))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smlsd(a: int16x2_t, b: int16x2_t, c: i32) -> i32 {
@@ -300,7 +300,7 @@ pub unsafe fn __smlsd(a: int16x2_t, b: int16x2_t, c: i32) -> i32 {
 /// res\[1\] = a\[1\] + b\[0\]
 ///
 /// and the GE bits of the APSR are set.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(sasx))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __sasx(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -317,7 +317,7 @@ pub unsafe fn __sasx(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 /// res\[3\] = GE\[3\] ? a\[3\] : b\[3\]
 ///
 /// where GE are bits of APSR
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(sel))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __sel(a: int8x4_t, b: int8x4_t) -> int8x4_t {
@@ -332,7 +332,7 @@ pub unsafe fn __sel(a: int8x4_t, b: int8x4_t) -> int8x4_t {
 /// res\[1\] = (a\[1\] + b\[1\]) / 2
 /// res\[2\] = (a\[2\] + b\[2\]) / 2
 /// res\[3\] = (a\[3\] + b\[3\]) / 2
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(shadd8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __shadd8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
@@ -345,7 +345,7 @@ pub unsafe fn __shadd8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
 ///
 /// res\[0\] = (a\[0\] + b\[0\]) / 2
 /// res\[1\] = (a\[1\] + b\[1\]) / 2
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(shadd16))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __shadd16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -360,7 +360,7 @@ pub unsafe fn __shadd16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 /// res\[1\] = (a\[1\] - b\[1\]) / 2
 /// res\[2\] = (a\[2\] - b\[2\]) / 2
 /// res\[3\] = (a\[3\] - b\[3\]) / 2
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(shsub8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __shsub8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
@@ -378,7 +378,7 @@ pub unsafe fn __shsub8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
 ///
 /// where \[0\] is the lower 8 bits and \[3\] is the upper 8 bits.
 /// The GE bits of the APSR are set.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(usub8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __usub8(a: uint8x4_t, b: uint8x4_t) -> uint8x4_t {
@@ -396,7 +396,7 @@ pub unsafe fn __usub8(a: uint8x4_t, b: uint8x4_t) -> uint8x4_t {
 ///
 /// where \[0\] is the lower 8 bits and \[3\] is the upper 8 bits.
 /// The GE bits of the APSR are set.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(ssub8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __ssub8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
@@ -409,7 +409,7 @@ pub unsafe fn __ssub8(a: int8x4_t, b: int8x4_t) -> int8x4_t {
 ///
 /// res\[0\] = (a\[0\] - b\[0\]) / 2
 /// res\[1\] = (a\[1\] - b\[1\]) / 2
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(shsub16))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __shsub16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
@@ -423,7 +423,7 @@ pub unsafe fn __shsub16(a: int16x2_t, b: int16x2_t) -> int16x2_t {
 /// res = a\[0\] * b\[0\] + a\[1\] * b\[1\]
 ///
 /// and sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smuad))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smuad(a: int16x2_t, b: int16x2_t) -> i32 {
@@ -437,7 +437,7 @@ pub unsafe fn __smuad(a: int16x2_t, b: int16x2_t) -> i32 {
 /// res = a\[0\] * b\[1\] + a\[1\] * b\[0\]
 ///
 /// and sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smuadx))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smuadx(a: int16x2_t, b: int16x2_t) -> i32 {
@@ -451,7 +451,7 @@ pub unsafe fn __smuadx(a: int16x2_t, b: int16x2_t) -> i32 {
 /// res = a\[0\] * b\[0\] - a\[1\] * b\[1\]
 ///
 /// and sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smusd))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smusd(a: int16x2_t, b: int16x2_t) -> i32 {
@@ -465,7 +465,7 @@ pub unsafe fn __smusd(a: int16x2_t, b: int16x2_t) -> i32 {
 /// res = a\[0\] * b\[1\] - a\[1\] * b\[0\]
 ///
 /// and sets the Q flag if overflow occurs on the addition.
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(smusdx))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __smusdx(a: int16x2_t, b: int16x2_t) -> i32 {
@@ -478,7 +478,7 @@ pub unsafe fn __smusdx(a: int16x2_t, b: int16x2_t) -> i32 {
 ///
 /// res = abs(a\[0\] - b\[0\]) + abs(a\[1\] - b\[1\]) +\
 ///          (a\[2\] - b\[2\]) + (a\[3\] - b\[3\])
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(usad8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __usad8(a: int8x4_t, b: int8x4_t) -> u32 {
@@ -491,7 +491,7 @@ pub unsafe fn __usad8(a: int8x4_t, b: int8x4_t) -> u32 {
 ///
 /// res = abs(a\[0\] - b\[0\]) + abs(a\[1\] - b\[1\]) +\
 ///          (a\[2\] - b\[2\]) + (a\[3\] - b\[3\]) + c
-#[inline]
+#[inline(always)]
 #[cfg_attr(test, assert_instr(usad8))]
 #[unstable(feature = "stdarch_arm_dsp", issue = "117237")]
 pub unsafe fn __usada8(a: int8x4_t, b: int8x4_t, c: u32) -> u32 {
