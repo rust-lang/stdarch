@@ -11435,30 +11435,6 @@ intrinsics:
                 - - FnCall: [transmute, [a]]
                   - FnCall: [transmute, [b]]
 
-  - name: "vqdmulh{neon_type[0].lane_nox}"
-    doc: "Vector saturating doubling multiply high by scalar"
-    arguments: ["a: {neon_type[0]}", "b: {neon_type[1]}"]
-    return_type: "{neon_type[0]}"
-    attr:
-      - FnCall: [cfg_attr, [test, {FnCall: [assert_instr, [sqdmulh, 'LANE = 0']]}]]
-      - FnCall: [rustc_legacy_const_generics, ['2']]
-      - *neon-stable
-    static_defs: ['const LANE: i32']
-    safety: safe
-    types:
-      - [int16x4_t, int16x4_t, '2']
-      - [int16x8_t, int16x4_t, '2']
-      - [int32x2_t, int32x2_t, '1']
-      - [int32x4_t, int32x2_t, '1']
-    compose:
-      - FnCall: [static_assert_uimm_bits!, [LANE, "{type[2]}"]]
-      - FnCall:
-          - "vqdmulh{neon_type[0].no}"
-          - - a
-            - FnCall:
-                - "vdup{neon_type[0].N}"
-                - - FnCall: ['vget{neon_type[1].lane_nox}', [b], [LANE]]
-
   - name: "vqabs{type[2]}"
     doc: "Signed saturating absolute value"
     arguments: ["a: {type[0]}"]
