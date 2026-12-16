@@ -2554,7 +2554,7 @@ mod sealed {
     macro_rules! vector_vnand {
         ($fun:ident $ty:ident) => {
             #[inline]
-            #[target_feature(enable = "altivec")]
+            #[target_feature(enable = "power8-altivec")]
             #[cfg_attr(all(test, not(target_feature = "vsx")), assert_instr(vnand))]
             #[cfg_attr(all(test, target_feature = "vsx"), assert_instr(xxlnand))]
             pub unsafe fn $fun(a: t_t_l!($ty), b: t_t_l!($ty)) -> t_t_l!($ty) {
@@ -3962,7 +3962,7 @@ where
 /// ## Result value
 /// r is the bitwise NAND of a and b.
 #[inline]
-#[target_feature(enable = "altivec")]
+#[target_feature(enable = "power8-altivec")]
 #[unstable(feature = "stdarch_powerpc", issue = "111145")]
 pub unsafe fn vec_nand<T, U>(a: T, b: U) -> <T as sealed::VectorNand<U>>::Result
 where
