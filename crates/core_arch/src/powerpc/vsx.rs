@@ -14,7 +14,9 @@ use crate::core_arch::simd::*;
 #[cfg(test)]
 use stdarch_test::assert_instr;
 
-use crate::mem::transmute;
+use crate::mem::{size_of, transmute};
+
+use super::macros::*;
 
 types! {
     #![unstable(feature = "stdarch_powerpc", issue = "111145")]
@@ -167,6 +169,59 @@ mod sealed {
     vec_mergeeo! { vector_unsigned_int, mergee, mergeo }
     vec_mergeeo! { vector_bool_int, mergee, mergeo }
     vec_mergeeo! { vector_float, mergee, mergeo }
+
+    #[unstable(feature = "stdarch_powerpc", issue = "111145")]
+    pub trait VectorXst {
+        type Out;
+        unsafe fn vec_xst(self, a: isize, p: Self::Out);
+    }
+
+    macro_rules! impl_vec_xst {
+        ($fun:ident ($notpwr9_le:ident / $notpwr9_be:ident) / $pwr9:ident $ty:ident) => {
+            #[inline]
+            #[target_feature(enable = "vsx")]
+            #[cfg_attr(
+                all(test, target_endian = "little", not(target_feature = "power9-vector")),
+                assert_instr($notpwr9_le)
+            )]
+            #[cfg_attr(
+                all(test, target_endian = "big", not(target_feature = "power9-vector")),
+                assert_instr($notpwr9_be)
+            )]
+            #[cfg_attr(all(test, target_feature = "power9-vector"), assert_instr($pwr9))]
+            pub unsafe fn $fun(s: t_t_l!($ty), a: isize, b: *mut $ty) {
+                let addr = (b as *mut u8).offset(a);
+
+                crate::ptr::copy_nonoverlapping(
+                    &s as *const _ as *const u8,
+                    addr,
+                    size_of::<t_t_l!($ty)>(),
+                );
+            }
+
+            #[unstable(feature = "stdarch_powerpc", issue = "111145")]
+            impl VectorXst for t_t_l!($ty) {
+                type Out = *mut $ty;
+                #[inline]
+                #[target_feature(enable = "vsx")]
+                unsafe fn vec_xst(self, a: isize, b: Self::Out) {
+                    $fun(self, a, b)
+                }
+            }
+        };
+    }
+
+    // stxvd2x, stxvw4x, stxvh8x, stxvb16x and stxvx exhibit identical behavior
+    // in big-endian mode, but LLVM arbitrarily choses stxvw4x.
+    // See "Programming Note" in the Power ISA documentation sections for
+    // these instructions.
+    impl_vec_xst! { vec_xst_i8 (stxvd2x / stxvw4x) / stxv i8 }
+    impl_vec_xst! { vec_xst_u8 (stxvd2x / stxvw4x) / stxv u8 }
+    impl_vec_xst! { vec_xst_i16 (stxvd2x / stxvw4x) / stxv i16 }
+    impl_vec_xst! { vec_xst_u16 (stxvd2x / stxvw4x) / stxv u16 }
+    impl_vec_xst! { vec_xst_i32 (stxvd2x / stxvw4x) / stxv i32 }
+    impl_vec_xst! { vec_xst_u32 (stxvd2x / stxvw4x) / stxv u32 }
+    impl_vec_xst! { vec_xst_f32 (stxvd2x / stxvw4x) / stxv f32 }
 }
 
 /// Vector permute.
@@ -217,6 +272,17 @@ where
     a.vec_mergeo(b)
 }
 
+/// VSX Unaligned Store
+#[inline]
+#[target_feature(enable = "vsx")]
+#[unstable(feature = "stdarch_powerpc", issue = "111145")]
+pub unsafe fn vec_xst<T>(v: T, off: isize, p: <T as sealed::VectorXst>::Out)
+where
+    T: sealed::VectorXst,
+{
+    v.vec_xst(off, p)
+}
+
 #[cfg(test)]
 mod tests {
     #[cfg(target_arch = "powerpc")]
@@ -250,4 +316,21 @@ mod tests {
     test_vec_xxpermdi! {test_vec_xxpermdi_i64x2, i64x2, vector_signed_long, [0], [-1], [2], [-3]}
     test_vec_xxpermdi! {test_vec_xxpermdi_m64x2, m64x2, vector_bool_long, [false], [true], [false], [true]}
     test_vec_xxpermdi! {test_vec_xxpermdi_f64x2, f64x2, vector_double, [0.0], [1.0], [2.0], [3.0]}
+
+    #[simd_test(enable = "vsx")]
+    fn test_vec_xst() {
+        let v = vector_unsigned_char::from(u8x16::new(
+            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+        ));
+
+        for off in 0..16 {
+            let mut buf = [0u8; 32];
+            unsafe {
+                vec_xst(v, 0, (buf.as_mut_ptr() as *mut u8).offset(off));
+            }
+            for i in 0..16 {
+                assert_eq!(i as u8, buf[off as usize..][i]);
+            }
+        }
+    }
 }
