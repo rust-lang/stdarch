@@ -5419,6 +5419,161 @@ mod tests {
         assert_eq!(__crc32d(u32::MAX, u64::MAX), 3736805603);
         assert_eq!(__crc32cd(u32::MAX, u64::MAX), 3080238136);
     }
+
+    #[cfg(target_endian = "little")]
+    #[simd_test(enable = "neon")]
+    fn test_pre_acle_laneq_and_high_intrinsics() {
+        // vdup_laneq_s8 / vdupq_laneq_s16
+        let a8 = i8x16::new(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
+        assert_eq!(i8x8::from(vdup_laneq_s8::<11>(a8.into())), i8x8::splat(11));
+
+        let a16 = i16x8::new(10, 20, 30, 40, 50, 60, 70, 80);
+        assert_eq!(
+            i16x8::from(vdupq_laneq_s16::<6>(a16.into())),
+            i16x8::splat(70)
+        );
+
+        // vmla_laneq_s16 / vmul_laneq_s16 / vmull_laneq_s16
+        let x = i16x4::new(1, 2, 3, 4);
+        let y = i16x4::new(10, 20, 30, 40);
+        let lanes = i16x8::new(1, 2, 3, 4, 5, 6, 7, 8);
+        assert_eq!(
+            i16x4::from(vmla_laneq_s16::<5>(x.into(), y.into(), lanes.into())),
+            i16x4::new(61, 122, 183, 244)
+        );
+        assert_eq!(
+            i16x4::from(vmul_laneq_s16::<5>(y.into(), lanes.into())),
+            i16x4::new(60, 120, 180, 240)
+        );
+        assert_eq!(
+            i32x4::from(vmull_laneq_s16::<5>(y.into(), lanes.into())),
+            i32x4::new(60, 120, 180, 240)
+        );
+
+        // vqdmulh_laneq_s16 / vqrdmulh_laneq_s16
+        let p = i16x4::new(0x4000, -0x4000, 0x2000, 0x1000);
+        let q = i16x8::new(0, 0, 0, 0, 0x4000, 0x2001, 0, 0);
+        assert_eq!(
+            i16x4::from(vqdmulh_laneq_s16::<4>(p.into(), q.into())),
+            i16x4::new(0x2000, -0x2000, 0x1000, 0x0800)
+        );
+        assert_eq!(
+            i16x4::from(vqrdmulh_laneq_s16::<5>(p.into(), q.into())),
+            i16x4::new(0x1001, -0x1000, 0x0800, 0x0400)
+        );
+
+        // vaddl_high_s8 / vaddw_high_s8
+        let b8 = i8x16::new(1, 2, 3, 4, 5, 6, 7, 8, 10, 20, 30, 40, -10, -20, -30, -40);
+        let c8 = i8x16::new(0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8);
+        assert_eq!(
+            i16x8::from(vaddl_high_s8(b8.into(), c8.into())),
+            i16x8::new(11, 22, 33, 44, -5, -14, -23, -32)
+        );
+        let acc16 = i16x8::new(100, 100, 100, 100, 100, 100, 100, 100);
+        assert_eq!(
+            i16x8::from(vaddw_high_s8(acc16.into(), c8.into())),
+            i16x8::new(101, 102, 103, 104, 105, 106, 107, 108)
+        );
+
+        // vaddhn_high_s16 / vraddhn_high_s16 / vsubhn_high_s16
+        let low8 = i8x8::new(1, 2, 3, 4, 5, 6, 7, 8);
+        let lhs16 = i16x8::new(
+            0x0100, 0x0280, 0x0300, 0x0480, 0x0500, 0x0680, 0x0700, 0x0880,
+        );
+        let rhs16 = i16x8::new(
+            0x0100, 0x0100, 0x0100, 0x0100, 0x0100, 0x0100, 0x0100, 0x0100,
+        );
+        assert_eq!(
+            i8x16::from(vaddhn_high_s16(low8.into(), lhs16.into(), rhs16.into())),
+            i8x16::new(1, 2, 3, 4, 5, 6, 7, 8, 2, 3, 4, 5, 6, 7, 8, 9)
+        );
+        assert_eq!(
+            i8x16::from(vraddhn_high_s16(low8.into(), lhs16.into(), rhs16.into())),
+            i8x16::new(1, 2, 3, 4, 5, 6, 7, 8, 2, 4, 4, 6, 6, 8, 8, 10)
+        );
+        assert_eq!(
+            i8x16::from(vsubhn_high_s16(low8.into(), lhs16.into(), rhs16.into())),
+            i8x16::new(1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7)
+        );
+    }
+
+    #[cfg(target_endian = "big")]
+    #[simd_test(enable = "neon")]
+    fn test_pre_acle_laneq_and_high_intrinsics() {
+        // Big-endian NEON intrinsics reverse vector lanes.
+        // vdup_laneq_s8 / vdupq_laneq_s16
+        let a8 = i8x16::new(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
+        assert_eq!(i8x8::from(vdup_laneq_s8::<11>(a8.into())), i8x8::splat(4));
+
+        let a16 = i16x8::new(10, 20, 30, 40, 50, 60, 70, 80);
+        assert_eq!(
+            i16x8::from(vdupq_laneq_s16::<6>(a16.into())),
+            i16x8::splat(20)
+        );
+
+        // vmla_laneq_s16 / vmul_laneq_s16 / vmull_laneq_s16
+        let x = i16x4::new(1, 2, 3, 4);
+        let y = i16x4::new(10, 20, 30, 40);
+        let lanes = i16x8::new(1, 2, 3, 4, 5, 6, 7, 8);
+        assert_eq!(
+            i16x4::from(vmla_laneq_s16::<5>(x.into(), y.into(), lanes.into())),
+            i16x4::new(31, 62, 93, 124)
+        );
+        assert_eq!(
+            i16x4::from(vmul_laneq_s16::<5>(y.into(), lanes.into())),
+            i16x4::new(30, 60, 90, 120)
+        );
+        assert_eq!(
+            i32x4::from(vmull_laneq_s16::<5>(y.into(), lanes.into())),
+            i32x4::new(30, 60, 90, 120)
+        );
+
+        // vqdmulh_laneq_s16 / vqrdmulh_laneq_s16
+        let p = i16x4::new(0x4000, -0x4000, 0x2000, 0x1000);
+        let q = i16x8::new(0, 0, 0x2001, 0x4000, 0, 0, 0, 0);
+        assert_eq!(
+            i16x4::from(vqdmulh_laneq_s16::<4>(p.into(), q.into())),
+            i16x4::new(0x2000, -0x2000, 0x1000, 0x0800)
+        );
+        assert_eq!(
+            i16x4::from(vqrdmulh_laneq_s16::<5>(p.into(), q.into())),
+            i16x4::new(0x1001, -0x1000, 0x0800, 0x0400)
+        );
+
+        // vaddl_high_s8 / vaddw_high_s8
+        let b8 = i8x16::new(1, 2, 3, 4, 5, 6, 7, 8, 10, 20, 30, 40, -10, -20, -30, -40);
+        let c8 = i8x16::new(0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8);
+        assert_eq!(
+            i16x8::from(vaddl_high_s8(b8.into(), c8.into())),
+            i16x8::new(1, 2, 3, 4, 5, 6, 7, 8)
+        );
+        let acc16 = i16x8::new(100, 100, 100, 100, 100, 100, 100, 100);
+        assert_eq!(
+            i16x8::from(vaddw_high_s8(acc16.into(), c8.into())),
+            i16x8::new(100, 100, 100, 100, 100, 100, 100, 100)
+        );
+
+        // vaddhn_high_s16 / vraddhn_high_s16 / vsubhn_high_s16
+        let low8 = i8x8::new(1, 2, 3, 4, 5, 6, 7, 8);
+        let lhs16 = i16x8::new(
+            0x0100, 0x0280, 0x0300, 0x0480, 0x0500, 0x0680, 0x0700, 0x0880,
+        );
+        let rhs16 = i16x8::new(
+            0x0100, 0x0100, 0x0100, 0x0100, 0x0100, 0x0100, 0x0100, 0x0100,
+        );
+        assert_eq!(
+            i8x16::from(vaddhn_high_s16(low8.into(), lhs16.into(), rhs16.into())),
+            i8x16::new(2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4, 5, 6, 7, 8)
+        );
+        assert_eq!(
+            i8x16::from(vraddhn_high_s16(low8.into(), lhs16.into(), rhs16.into())),
+            i8x16::new(2, 4, 4, 6, 6, 8, 8, 10, 1, 2, 3, 4, 5, 6, 7, 8)
+        );
+        assert_eq!(
+            i8x16::from(vsubhn_high_s16(low8.into(), lhs16.into(), rhs16.into())),
+            i8x16::new(0, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 8)
+        );
+    }
 }
 
 #[cfg(all(test, target_arch = "arm"))]
