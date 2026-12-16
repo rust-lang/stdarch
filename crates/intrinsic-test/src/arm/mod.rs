@@ -11,6 +11,58 @@ use crate::common::{PASSES, PREDICATE_LOCAL, SupportedArchitecture};
 use intrinsic::ArmType;
 use json_parser::get_intrinsics;
 
+use regex::Regex;
+use std::collections::HashSet;
+use std::io::Write;
+use std::process::{Command, Stdio};
+
+const A32_CLANG_FLAGS: &[&str] = &["-march=armv8.6a+crypto+crc+dotprod+fp16"];
+
+/// Queries Clang for the functions and function-like macros it declares on A32.
+fn get_clang_a32_symbols(cli_options: &ProcessedCli) -> HashSet<String> {
+    let target_arg = format!("--target={}", cli_options.target);
+    let headers = "#include <arm_acle.h>\n#include <arm_fp16.h>\n#include <arm_neon.h>\n";
+
+    let run_preproc = |extra_flag: &str| -> String {
+        let mut child = Command::new("clang")
+            .arg(&target_arg)
+            .args(A32_CLANG_FLAGS)
+            .args(["-E", extra_flag, "-x", "c", "-"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("failed to spawn `clang`");
+        child
+            .stdin
+            .as_mut()
+            .unwrap()
+            .write_all(headers.as_bytes())
+            .expect("failed to write headers to clang stdin");
+        let output = child.wait_with_output().expect("failed to wait on clang");
+        assert!(
+            output.status.success(),
+            "clang preprocessor failed ({extra_flag}): {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        String::from_utf8(output.stdout).expect("clang output is not valid UTF-8")
+    };
+
+    let fn_re = Regex::new(r"\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(").unwrap();
+    let macro_re = Regex::new(r"(?m)^#define\s+([a-zA-Z_][a-zA-Z0-9_]*)\(").unwrap();
+
+    let mut syms = HashSet::new();
+    let preprocessed = run_preproc("-P");
+    for cap in fn_re.captures_iter(&preprocessed) {
+        syms.insert(cap[1].to_owned());
+    }
+    let macros = run_preproc("-dM");
+    for cap in macro_re.captures_iter(&macros) {
+        syms.insert(cap[1].to_owned());
+    }
+    syms
+}
+
 #[derive(PartialEq)]
 pub struct Arm(Vec<Intrinsic<Arm>>);
 
@@ -66,7 +118,7 @@ impl SupportedArchitecture for Arm {
                 "-march=armv8.6a+crypto+crc+dotprod+fp16+bf16+sve2-aes+sve2-sm4+sve2-sha3+\
                  sve2-bitperm+f32mm+f64mm+sve2p1+sve-b16b16",
             ],
-            CcArgStyle::Clang => vec!["-march=armv8.6a+crypto+crc+dotprod+fp16"],
+            CcArgStyle::Clang => A32_CLANG_FLAGS.to_vec(),
             // SVE tests aren't run under GCC so there are no target features added for SVE
             CcArgStyle::Gcc => vec!["-march=armv8.6-a+crypto+crc+dotprod+fp16+sha3+sm4"],
         }
@@ -75,6 +127,11 @@ impl SupportedArchitecture for Arm {
     fn create(cli_options: &ProcessedCli) -> Self {
         let big_endian = cli_options.target.starts_with("aarch64_be");
         let a32 = cli_options.target.starts_with("armv7");
+        let clang_a32_symbols = if a32 && matches!(cli_options.cc_arg_style, CcArgStyle::Clang) {
+            get_clang_a32_symbols(cli_options)
+        } else {
+            HashSet::new()
+        };
         let mut intrinsics =
             get_intrinsics(&cli_options.filename).expect("Error parsing input file");
 
@@ -128,8 +185,12 @@ impl SupportedArchitecture for Arm {
             .filter(|i| !(a32 && i.results.inner_size() == 128))
             // Skip intrinsics from `--skip`
             .filter(|i| !cli_options.skip.contains(&i.name))
-            // Skip A64-specific intrinsics on A32
-            .filter(|i| !(a32 && i.arch_tags == vec!["A64".to_string()]))
+            // Skip A64-specific intrinsics on A32 unless Clang declares them on A32
+            .filter(|i| {
+                !(a32
+                    && i.arch_tags == vec!["A64".to_string()]
+                    && !clang_a32_symbols.contains(&i.name))
+            })
             // Skip SVE intrinsics on big endian
             .filter(|i| !(big_endian && (i.extensions[0] == "SVE" || i.extensions[0] == "SVE2")))
             // Skip SVE intrinsics when testing against GCC as our wrappers run into ICEs
