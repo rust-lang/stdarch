@@ -157,6 +157,9 @@ macro_rules! s_t_l {
 }
 
 macro_rules! t_t_l {
+    (i64) => {
+        vector_signed_long
+    };
     (i32) => {
         vector_signed_int
     };
@@ -167,6 +170,9 @@ macro_rules! t_t_l {
         vector_signed_char
     };
 
+    (u64) => {
+        vector_unsigned_long
+    };
     (u32) => {
         vector_unsigned_int
     };
@@ -177,6 +183,9 @@ macro_rules! t_t_l {
         vector_unsigned_char
     };
 
+    (f64) => {
+        vector_double
+    };
     (f32) => {
         vector_float
     };
