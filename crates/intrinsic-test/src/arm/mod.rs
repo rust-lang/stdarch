@@ -23,16 +23,26 @@ fn get_clang_a32_symbols(cli_options: &ProcessedCli) -> HashSet<String> {
     let target_arg = format!("--target={}", cli_options.target);
     let headers = "#include <arm_acle.h>\n#include <arm_fp16.h>\n#include <arm_neon.h>\n";
 
+    let clang = std::env::var_os("CC")
+        .filter(|s| !s.is_empty())
+        .or_else(|| std::env::var_os("CLANG_PATH").filter(|s| !s.is_empty()))
+        .unwrap_or_else(|| "clang".into());
+    let cflags: Vec<String> = std::env::var("CFLAGS")
+        .ok()
+        .map(|s| s.split_whitespace().map(str::to_owned).collect())
+        .unwrap_or_default();
+
     let run_preproc = |extra_flag: &str| -> String {
-        let mut child = Command::new("clang")
+        let mut child = Command::new(&clang)
             .arg(&target_arg)
             .args(A32_CLANG_FLAGS)
+            .args(&cflags)
             .args(["-E", extra_flag, "-x", "c", "-"])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .spawn()
-            .expect("failed to spawn `clang`");
+            .unwrap_or_else(|e| panic!("failed to spawn `{}`: {e}", clang.to_string_lossy()));
         child
             .stdin
             .as_mut()
