@@ -212,7 +212,8 @@ mod sealed {
     }
 
     // stxvd2x, stxvw4x, stxvh8x, stxvb16x and stxvx exhibit identical behavior
-    // in big-endian mode, but LLVM arbitrarily choses stxvw4x.
+    // in big-endian mode, but LLVM arbitrarily choses stxvw4x for vectors with
+    // elements that are 32 bits in size or smaller.
     // See "Programming Note" in the Power ISA documentation sections for
     // these instructions.
     impl_vec_xst! { vec_xst_i8 (stxvd2x / stxvw4x) / stxv i8 }
@@ -222,6 +223,9 @@ mod sealed {
     impl_vec_xst! { vec_xst_i32 (stxvd2x / stxvw4x) / stxv i32 }
     impl_vec_xst! { vec_xst_u32 (stxvd2x / stxvw4x) / stxv u32 }
     impl_vec_xst! { vec_xst_f32 (stxvd2x / stxvw4x) / stxv f32 }
+    impl_vec_xst! { vec_xst_i64 (stxvd2x / stxvd2x) / stxv i64 }
+    impl_vec_xst! { vec_xst_u64 (stxvd2x / stxvd2x) / stxv u64 }
+    impl_vec_xst! { vec_xst_f64 (stxvd2x / stxvd2x) / stxv f64 }
 }
 
 /// Vector permute.
