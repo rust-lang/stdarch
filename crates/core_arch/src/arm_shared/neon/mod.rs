@@ -5438,6 +5438,7 @@ mod tests {
         assert_eq!(r, e);
     }
 
+    #[cfg(target_endian = "little")]
     #[simd_test(enable = "neon")]
     fn test_vqdmulh_lane_s16() {
         let a = i16x4::new(0x4000, 0x4000, -0x4000, 0x2000);
@@ -5447,6 +5448,17 @@ mod tests {
         assert_eq!(r, e);
     }
 
+    #[cfg(target_endian = "big")]
+    #[simd_test(enable = "neon")]
+    fn test_vqdmulh_lane_s16() {
+        let a = i16x4::new(0x4000, 0x4000, -0x4000, 0x2000);
+        let b = i16x4::new(0x1000, 0x4000, 0x0000, -0x4000);
+        let e = i16x4::new(0, 0, 0, 0);
+        let r = i16x4::from(vqdmulh_lane_s16::<1>(a.into(), b.into()));
+        assert_eq!(r, e);
+    }
+
+    #[cfg(target_endian = "little")]
     #[simd_test(enable = "neon")]
     fn test_vqdmulhq_lane_s16() {
         let a = i16x8::new(0x4000, 0x4000, -0x4000, 0x2000, 0, 0, 0, 0);
@@ -5456,6 +5468,17 @@ mod tests {
         assert_eq!(r, e);
     }
 
+    #[cfg(target_endian = "big")]
+    #[simd_test(enable = "neon")]
+    fn test_vqdmulhq_lane_s16() {
+        let a = i16x8::new(0x4000, 0x4000, -0x4000, 0x2000, 0, 0, 0, 0);
+        let b = i16x4::new(0x1000, 0x4000, 0x0000, -0x4000);
+        let e = i16x8::new(0, 0, 0, 0, 0, 0, 0, 0);
+        let r = i16x8::from(vqdmulhq_lane_s16::<1>(a.into(), b.into()));
+        assert_eq!(r, e);
+    }
+
+    #[cfg(target_endian = "little")]
     #[simd_test(enable = "neon")]
     fn test_vqdmulh_lane_s32() {
         let a = i32x2::new(0x4000_0000, -0x4000_0000);
@@ -5465,11 +5488,32 @@ mod tests {
         assert_eq!(r, e);
     }
 
+    #[cfg(target_endian = "big")]
+    #[simd_test(enable = "neon")]
+    fn test_vqdmulh_lane_s32() {
+        let a = i32x2::new(0x4000_0000, -0x4000_0000);
+        let b = i32x2::new(0x1000_0000, 0x4000_0000);
+        let e = i32x2::new(0x0800_0000, -0x0800_0000);
+        let r = i32x2::from(vqdmulh_lane_s32::<1>(a.into(), b.into()));
+        assert_eq!(r, e);
+    }
+
+    #[cfg(target_endian = "little")]
     #[simd_test(enable = "neon")]
     fn test_vqdmulhq_lane_s32() {
         let a = i32x4::new(0x4000_0000, -0x4000_0000, 0x2000_0000, 0);
         let b = i32x2::new(0x1000_0000, 0x4000_0000);
         let e = i32x4::new(0x2000_0000, -0x2000_0000, 0x1000_0000, 0);
+        let r = i32x4::from(vqdmulhq_lane_s32::<1>(a.into(), b.into()));
+        assert_eq!(r, e);
+    }
+
+    #[cfg(target_endian = "big")]
+    #[simd_test(enable = "neon")]
+    fn test_vqdmulhq_lane_s32() {
+        let a = i32x4::new(0x4000_0000, -0x4000_0000, 0x2000_0000, 0);
+        let b = i32x2::new(0x1000_0000, 0x4000_0000);
+        let e = i32x4::new(0x0800_0000, -0x0800_0000, 0x0400_0000, 0);
         let r = i32x4::from(vqdmulhq_lane_s32::<1>(a.into(), b.into()));
         assert_eq!(r, e);
     }
