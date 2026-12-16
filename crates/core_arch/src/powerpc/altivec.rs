@@ -787,14 +787,18 @@ mod sealed {
     }
 
     macro_rules! impl_vec_xst {
-        ($fun:ident $notpwr9:ident / $pwr9:ident $ty:ident) => {
+        ($fun:ident ($notpwr9_le:ident / $notpwr9_be:ident) / $pwr9:ident $ty:ident) => {
             #[inline]
-            #[target_feature(enable = "altivec")]
+            #[target_feature(enable = "vsx")]
             #[cfg_attr(
-                all(test, not(target_feature = "power9-altivec")),
-                assert_instr($notpwr9)
+                all(test, target_endian = "little", not(target_feature = "power9-vector")),
+                assert_instr($notpwr9_le)
             )]
-            #[cfg_attr(all(test, target_feature = "power9-altivec"), assert_instr($pwr9))]
+            #[cfg_attr(
+                all(test, target_endian = "big", not(target_feature = "power9-vector")),
+                assert_instr($notpwr9_be)
+            )]
+            #[cfg_attr(all(test, target_feature = "power9-vector"), assert_instr($pwr9))]
             pub unsafe fn $fun(s: t_t_l!($ty), a: isize, b: *mut $ty) {
                 let addr = (b as *mut u8).offset(a);
 
@@ -809,7 +813,7 @@ mod sealed {
             impl VectorXst for t_t_l!($ty) {
                 type Out = *mut $ty;
                 #[inline]
-                #[target_feature(enable = "altivec")]
+                #[target_feature(enable = "vsx")]
                 unsafe fn vec_xst(self, a: isize, b: Self::Out) {
                     $fun(self, a, b)
                 }
@@ -817,13 +821,17 @@ mod sealed {
         };
     }
 
-    impl_vec_xst! { vec_xst_i8 stxvd2x / stxv i8 }
-    impl_vec_xst! { vec_xst_u8 stxvd2x / stxv u8 }
-    impl_vec_xst! { vec_xst_i16 stxvd2x / stxv i16 }
-    impl_vec_xst! { vec_xst_u16 stxvd2x / stxv u16 }
-    impl_vec_xst! { vec_xst_i32 stxvd2x / stxv i32 }
-    impl_vec_xst! { vec_xst_u32 stxvd2x / stxv u32 }
-    impl_vec_xst! { vec_xst_f32 stxvd2x / stxv f32 }
+    // stxvd2x, stxvw4x, stxvh8x, stxvb16x and stxvx exhibit identical behavior
+    // in big-endian mode, but LLVM arbitrarily choses stxvw4x.
+    // See "Programming Note" in the Power ISA documentation sections for
+    // these instructions.
+    impl_vec_xst! { vec_xst_i8 (stxvd2x / stxvw4x) / stxv i8 }
+    impl_vec_xst! { vec_xst_u8 (stxvd2x / stxvw4x) / stxv u8 }
+    impl_vec_xst! { vec_xst_i16 (stxvd2x / stxvw4x) / stxv i16 }
+    impl_vec_xst! { vec_xst_u16 (stxvd2x / stxvw4x) / stxv u16 }
+    impl_vec_xst! { vec_xst_i32 (stxvd2x / stxvw4x) / stxv i32 }
+    impl_vec_xst! { vec_xst_u32 (stxvd2x / stxvw4x) / stxv u32 }
+    impl_vec_xst! { vec_xst_f32 (stxvd2x / stxvw4x) / stxv f32 }
 
     test_impl! { vec_floor(a: vector_float) -> vector_float [ simd_floor, vrfim / xvrspim ] }
 
@@ -3779,7 +3787,7 @@ where
 
 /// VSX Unaligned Store
 #[inline]
-#[target_feature(enable = "altivec")]
+#[target_feature(enable = "vsx")]
 #[unstable(feature = "stdarch_powerpc", issue = "111145")]
 pub unsafe fn vec_xst<T>(v: T, off: isize, p: <T as sealed::VectorXst>::Out)
 where
