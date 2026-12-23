@@ -90,17 +90,31 @@ enum RustType {
     I64,
     F32,
     F64,
+    ConstPtrU8,
+    MutPtrU8,
     Unit,
 }
 
 impl RustType {
-    fn from_c_type(c_type: &str) -> Option<Self> {
+    fn from_c_type(c_type: &str, q6_name: &str) -> Option<Self> {
         match c_type.trim() {
-            "Word32" | "UWord32" | "Byte" | "Address" => Some(RustType::I32),
+            "Word32" | "UWord32" | "Byte" => Some(RustType::I32),
             "Word64" | "UWord64" => Some(RustType::I64),
             "Float32" => Some(RustType::F32),
             "Float64" => Some(RustType::F64),
+            "Address" => Self::from_q6_name(q6_name),
             "void" => Some(RustType::Unit),
+            _ => None,
+        }
+    }
+
+    fn from_q6_name(q6_name: &str) -> Option<Self> {
+        match q6_name {
+            "Q6_dcfetch_A" | "Q6_l2fetch_AR" | "Q6_l2fetch_AP" | "Q6_dccleana_A"
+            | "Q6_dccleaninva_A" | "Q6_dcinva_A" => Some(RustType::ConstPtrU8),
+            "Q6_dczeroa_A" | "Q6_dmstart_A" | "Q6_dmlink_AA" | "Q6_dmresume_A" => {
+                Some(RustType::MutPtrU8)
+            }
             _ => None,
         }
     }
@@ -111,6 +125,8 @@ impl RustType {
             RustType::I64 => "i64",
             RustType::F32 => "f32",
             RustType::F64 => "f64",
+            RustType::ConstPtrU8 => "*const u8",
+            RustType::MutPtrU8 => "*mut u8",
             RustType::Unit => "()",
         }
     }
@@ -248,6 +264,7 @@ fn detect_immediate(original_name: &str, imm_re: &Regex) -> Option<ImmediateInfo
 /// Parse a C function prototype to extract return type and parameters
 fn parse_prototype(
     prototype: &str,
+    q6_name: &str,
     proto_re: &Regex,
     param_re: &Regex,
     imm_re: &Regex,
@@ -257,7 +274,7 @@ fn parse_prototype(
         let params_str = &caps[2];
 
         // Skip if return type is unknown
-        let return_type = RustType::from_c_type(return_type_str)?;
+        let return_type = RustType::from_c_type(return_type_str, q6_name)?;
 
         let mut params = Vec::new();
         if !params_str.trim().is_empty() {
@@ -274,7 +291,7 @@ fn parse_prototype(
                         return None;
                     }
 
-                    if let Some(ptype) = RustType::from_c_type(ptype_str) {
+                    if let Some(ptype) = RustType::from_c_type(ptype_str, q6_name) {
                         // Detect immediate operands from the original C name
                         let imm_info = detect_immediate(original_name, imm_re);
 
@@ -386,7 +403,7 @@ fn parse_header(content: &str) -> Vec<ScalarIntrinsic> {
 
                     // Parse the C prototype
                     if let Some((return_type, params)) =
-                        parse_prototype(&prototype, &proto_re, &param_re, &imm_re)
+                        parse_prototype(&prototype, &q6_name, &proto_re, &param_re, &imm_re)
                     {
                         intrinsics.push(ScalarIntrinsic {
                             q6_name,

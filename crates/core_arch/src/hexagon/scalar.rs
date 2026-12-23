@@ -1713,19 +1713,19 @@ unsafe extern "llvm-intrinsic" {
     #[link_name = "llvm.hexagon.S5.vasrhrnd.goodsyntax"]
     fn hexagon_S5_vasrhrnd_goodsyntax(_: i64, _: i32) -> i64;
     #[link_name = "llvm.hexagon.Y2.dccleana"]
-    fn hexagon_Y2_dccleana(_: i32);
+    fn hexagon_Y2_dccleana(_: *const u8);
     #[link_name = "llvm.hexagon.Y2.dccleaninva"]
-    fn hexagon_Y2_dccleaninva(_: i32);
+    fn hexagon_Y2_dccleaninva(_: *const u8);
     #[link_name = "llvm.hexagon.Y2.dcfetch"]
-    fn hexagon_Y2_dcfetch(_: i32);
+    fn hexagon_Y2_dcfetch(_: *const u8);
     #[link_name = "llvm.hexagon.Y2.dcinva"]
-    fn hexagon_Y2_dcinva(_: i32);
+    fn hexagon_Y2_dcinva(_: *const u8);
     #[link_name = "llvm.hexagon.Y2.dczeroa"]
-    fn hexagon_Y2_dczeroa(_: i32);
+    fn hexagon_Y2_dczeroa(_: *mut u8);
     #[link_name = "llvm.hexagon.Y4.l2fetch"]
-    fn hexagon_Y4_l2fetch(_: i32, _: i32);
+    fn hexagon_Y4_l2fetch(_: *const u8, _: i32);
     #[link_name = "llvm.hexagon.Y5.l2fetch"]
-    fn hexagon_Y5_l2fetch(_: i32, _: i64);
+    fn hexagon_Y5_l2fetch(_: *const u8, _: i64);
     #[link_name = "llvm.hexagon.S6.rol.i.p"]
     fn hexagon_S6_rol_i_p(_: i64, _: i32) -> i64;
     #[link_name = "llvm.hexagon.S6.rol.i.p.acc"]
@@ -1827,15 +1827,15 @@ unsafe extern "llvm-intrinsic" {
     #[link_name = "llvm.hexagon.M7.wcmpyrwc.rnd"]
     fn hexagon_M7_wcmpyrwc_rnd(_: i64, _: i64) -> i32;
     #[link_name = "llvm.hexagon.Y6.dmlink"]
-    fn hexagon_Y6_dmlink(_: i32, _: i32);
+    fn hexagon_Y6_dmlink(_: *mut u8, _: *mut u8);
     #[link_name = "llvm.hexagon.Y6.dmpause"]
     fn hexagon_Y6_dmpause() -> i32;
     #[link_name = "llvm.hexagon.Y6.dmpoll"]
     fn hexagon_Y6_dmpoll() -> i32;
     #[link_name = "llvm.hexagon.Y6.dmresume"]
-    fn hexagon_Y6_dmresume(_: i32);
+    fn hexagon_Y6_dmresume(_: *mut u8);
     #[link_name = "llvm.hexagon.Y6.dmstart"]
-    fn hexagon_Y6_dmstart(_: i32);
+    fn hexagon_Y6_dmstart(_: *mut u8);
     #[link_name = "llvm.hexagon.Y6.dmwait"]
     fn hexagon_Y6_dmwait() -> i32;
 }
@@ -11207,7 +11207,7 @@ pub unsafe fn Q6_P_vasrh_PI_rnd<const IU4: u32>(rss: i64) -> i64 {
 #[inline(always)]
 #[cfg_attr(test, assert_instr(dccleana))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dccleana_A(rs: i32) {
+pub unsafe fn Q6_dccleana_A(rs: *const u8) {
     hexagon_Y2_dccleana(rs)
 }
 
@@ -11218,7 +11218,7 @@ pub unsafe fn Q6_dccleana_A(rs: i32) {
 #[inline(always)]
 #[cfg_attr(test, assert_instr(dccleaninva))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dccleaninva_A(rs: i32) {
+pub unsafe fn Q6_dccleaninva_A(rs: *const u8) {
     hexagon_Y2_dccleaninva(rs)
 }
 
@@ -11229,7 +11229,7 @@ pub unsafe fn Q6_dccleaninva_A(rs: i32) {
 #[inline(always)]
 #[cfg_attr(test, assert_instr(dcfetch))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dcfetch_A(rs: i32) {
+pub unsafe fn Q6_dcfetch_A(rs: *const u8) {
     hexagon_Y2_dcfetch(rs)
 }
 
@@ -11240,7 +11240,7 @@ pub unsafe fn Q6_dcfetch_A(rs: i32) {
 #[inline(always)]
 #[cfg_attr(test, assert_instr(dcinva))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dcinva_A(rs: i32) {
+pub unsafe fn Q6_dcinva_A(rs: *const u8) {
     hexagon_Y2_dcinva(rs)
 }
 
@@ -11251,7 +11251,7 @@ pub unsafe fn Q6_dcinva_A(rs: i32) {
 #[inline(always)]
 #[cfg_attr(test, assert_instr(dczeroa))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dczeroa_A(rs: i32) {
+pub unsafe fn Q6_dczeroa_A(rs: *mut u8) {
     hexagon_Y2_dczeroa(rs)
 }
 
@@ -11262,7 +11262,7 @@ pub unsafe fn Q6_dczeroa_A(rs: i32) {
 #[inline(always)]
 #[cfg_attr(test, assert_instr(l2fetch))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_l2fetch_AR(rs: i32, rt: i32) {
+pub unsafe fn Q6_l2fetch_AR(rs: *const u8, rt: i32) {
     hexagon_Y4_l2fetch(rs, rt)
 }
 
@@ -11273,7 +11273,7 @@ pub unsafe fn Q6_l2fetch_AR(rs: i32, rt: i32) {
 #[inline(always)]
 #[cfg_attr(test, assert_instr(l2fetch))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_l2fetch_AP(rs: i32, rtt: i64) {
+pub unsafe fn Q6_l2fetch_AP(rs: *const u8, rtt: i64) {
     hexagon_Y5_l2fetch(rs, rtt)
 }
 
@@ -11952,7 +11952,7 @@ pub unsafe fn Q6_R_cmpyrw_PP_conj_s1_rnd_sat(rss: i64, rtt: i64) -> i32 {
 #[cfg_attr(target_arch = "hexagon", target_feature(enable = "v68"))]
 #[cfg_attr(test, assert_instr(dmlink))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dmlink_AA(rs: i32, rt: i32) {
+pub unsafe fn Q6_dmlink_AA(rs: *mut u8, rt: *mut u8) {
     hexagon_Y6_dmlink(rs, rt)
 }
 
@@ -11991,7 +11991,7 @@ pub unsafe fn Q6_R_dmpoll() -> i32 {
 #[cfg_attr(target_arch = "hexagon", target_feature(enable = "v68"))]
 #[cfg_attr(test, assert_instr(dmresume))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dmresume_A(rs: i32) {
+pub unsafe fn Q6_dmresume_A(rs: *mut u8) {
     hexagon_Y6_dmresume(rs)
 }
 
@@ -12004,7 +12004,7 @@ pub unsafe fn Q6_dmresume_A(rs: i32) {
 #[cfg_attr(target_arch = "hexagon", target_feature(enable = "v68"))]
 #[cfg_attr(test, assert_instr(dmstart))]
 #[unstable(feature = "stdarch_hexagon", issue = "151523")]
-pub unsafe fn Q6_dmstart_A(rs: i32) {
+pub unsafe fn Q6_dmstart_A(rs: *mut u8) {
     hexagon_Y6_dmstart(rs)
 }
 
