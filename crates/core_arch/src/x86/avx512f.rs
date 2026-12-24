@@ -11322,14 +11322,7 @@ pub fn _mm_maskz_cvtps_epu32(k: __mmask8, a: __m128) -> __m128i {
 #[stable(feature = "stdarch_x86_avx512", since = "1.89")]
 #[cfg_attr(test, assert_instr(vcvtps2pd))]
 pub fn _mm512_cvtps_pd(a: __m256) -> __m512d {
-    unsafe {
-        transmute(vcvtps2pd(
-            a.as_f32x8(),
-            f64x8::ZERO,
-            0b11111111,
-            _MM_FROUND_CUR_DIRECTION,
-        ))
-    }
+    unsafe { simd_cast(a) }
 }
 
 /// Convert packed single-precision (32-bit) floating-point elements in a to packed double-precision (64-bit) floating-point elements, and store the results in dst using writemask k (elements are copied from src when the corresponding mask bit is not set).
@@ -11340,14 +11333,7 @@ pub fn _mm512_cvtps_pd(a: __m256) -> __m512d {
 #[stable(feature = "stdarch_x86_avx512", since = "1.89")]
 #[cfg_attr(test, assert_instr(vcvtps2pd))]
 pub fn _mm512_mask_cvtps_pd(src: __m512d, k: __mmask8, a: __m256) -> __m512d {
-    unsafe {
-        transmute(vcvtps2pd(
-            a.as_f32x8(),
-            src.as_f64x8(),
-            k,
-            _MM_FROUND_CUR_DIRECTION,
-        ))
-    }
+    unsafe { transmute(simd_select_bitmask(k, simd_cast(a), src.as_f64x8())) }
 }
 
 /// Convert packed single-precision (32-bit) floating-point elements in a to packed double-precision (64-bit) floating-point elements, and store the results in dst using zeromask k (elements are zeroed out when the corresponding mask bit is not set).
@@ -11358,14 +11344,7 @@ pub fn _mm512_mask_cvtps_pd(src: __m512d, k: __mmask8, a: __m256) -> __m512d {
 #[stable(feature = "stdarch_x86_avx512", since = "1.89")]
 #[cfg_attr(test, assert_instr(vcvtps2pd))]
 pub fn _mm512_maskz_cvtps_pd(k: __mmask8, a: __m256) -> __m512d {
-    unsafe {
-        transmute(vcvtps2pd(
-            a.as_f32x8(),
-            f64x8::ZERO,
-            k,
-            _MM_FROUND_CUR_DIRECTION,
-        ))
-    }
+    unsafe { transmute(simd_select_bitmask(k, simd_cast(a), f64x8::ZERO)) }
 }
 
 /// Performs element-by-element conversion of the lower half of packed single-precision (32-bit) floating-point elements in v2 to packed double-precision (64-bit) floating-point elements, storing the results in dst.
@@ -11376,14 +11355,7 @@ pub fn _mm512_maskz_cvtps_pd(k: __mmask8, a: __m256) -> __m512d {
 #[stable(feature = "stdarch_x86_avx512", since = "1.89")]
 #[cfg_attr(test, assert_instr(vcvtps2pd))]
 pub fn _mm512_cvtpslo_pd(v2: __m512) -> __m512d {
-    unsafe {
-        transmute(vcvtps2pd(
-            _mm512_castps512_ps256(v2).as_f32x8(),
-            f64x8::ZERO,
-            0b11111111,
-            _MM_FROUND_CUR_DIRECTION,
-        ))
-    }
+    unsafe { simd_cast(_mm512_castps512_ps256(v2)) }
 }
 
 /// Performs element-by-element conversion of the lower half of packed single-precision (32-bit) floating-point elements in v2 to packed double-precision (64-bit) floating-point elements, storing the results in dst using writemask k (elements are copied from src when the corresponding mask bit is not set).
@@ -11395,11 +11367,10 @@ pub fn _mm512_cvtpslo_pd(v2: __m512) -> __m512d {
 #[cfg_attr(test, assert_instr(vcvtps2pd))]
 pub fn _mm512_mask_cvtpslo_pd(src: __m512d, k: __mmask8, v2: __m512) -> __m512d {
     unsafe {
-        transmute(vcvtps2pd(
-            _mm512_castps512_ps256(v2).as_f32x8(),
-            src.as_f64x8(),
+        transmute(simd_select_bitmask(
             k,
-            _MM_FROUND_CUR_DIRECTION,
+            simd_cast(_mm512_castps512_ps256(v2)),
+            src.as_f64x8(),
         ))
     }
 }
@@ -11412,14 +11383,7 @@ pub fn _mm512_mask_cvtpslo_pd(src: __m512d, k: __mmask8, v2: __m512) -> __m512d 
 #[stable(feature = "stdarch_x86_avx512", since = "1.89")]
 #[cfg_attr(test, assert_instr(vcvtpd2ps))]
 pub fn _mm512_cvtpd_ps(a: __m512d) -> __m256 {
-    unsafe {
-        transmute(vcvtpd2ps(
-            a.as_f64x8(),
-            f32x8::ZERO,
-            0b11111111,
-            _MM_FROUND_CUR_DIRECTION,
-        ))
-    }
+    unsafe { simd_cast(a) }
 }
 
 /// Convert packed double-precision (64-bit) floating-point elements in a to packed single-precision (32-bit) floating-point elements, and store the results in dst using writemask k (elements are copied from src when the corresponding mask bit is not set).
@@ -11430,14 +11394,7 @@ pub fn _mm512_cvtpd_ps(a: __m512d) -> __m256 {
 #[stable(feature = "stdarch_x86_avx512", since = "1.89")]
 #[cfg_attr(test, assert_instr(vcvtpd2ps))]
 pub fn _mm512_mask_cvtpd_ps(src: __m256, k: __mmask8, a: __m512d) -> __m256 {
-    unsafe {
-        transmute(vcvtpd2ps(
-            a.as_f64x8(),
-            src.as_f32x8(),
-            k,
-            _MM_FROUND_CUR_DIRECTION,
-        ))
-    }
+    unsafe { transmute(simd_select_bitmask(k, simd_cast(a), src.as_f32x8())) }
 }
 
 /// Convert packed double-precision (64-bit) floating-point elements in a to packed single-precision (32-bit) floating-point elements, and store the results in dst using zeromask k (elements are zeroed out when the corresponding mask bit is not set).
@@ -11448,14 +11405,7 @@ pub fn _mm512_mask_cvtpd_ps(src: __m256, k: __mmask8, a: __m512d) -> __m256 {
 #[stable(feature = "stdarch_x86_avx512", since = "1.89")]
 #[cfg_attr(test, assert_instr(vcvtpd2ps))]
 pub fn _mm512_maskz_cvtpd_ps(k: __mmask8, a: __m512d) -> __m256 {
-    unsafe {
-        transmute(vcvtpd2ps(
-            a.as_f64x8(),
-            f32x8::ZERO,
-            k,
-            _MM_FROUND_CUR_DIRECTION,
-        ))
-    }
+    unsafe { transmute(simd_select_bitmask(k, simd_cast(a), f32x8::ZERO)) }
 }
 
 /// Convert packed double-precision (64-bit) floating-point elements in a to packed single-precision (32-bit) floating-point elements, and store the results in dst using writemask k (elements are copied from src when the corresponding mask bit is not set).
@@ -11747,14 +11697,8 @@ pub fn _mm_maskz_cvtpd_epu32(k: __mmask8, a: __m128d) -> __m128i {
 #[cfg_attr(test, assert_instr(vcvtpd2ps))]
 pub fn _mm512_cvtpd_pslo(v2: __m512d) -> __m512 {
     unsafe {
-        let r: f32x8 = vcvtpd2ps(
-            v2.as_f64x8(),
-            f32x8::ZERO,
-            0b11111111,
-            _MM_FROUND_CUR_DIRECTION,
-        );
         simd_shuffle!(
-            r,
+            simd_cast(v2),
             f32x8::ZERO,
             [0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8],
         )
@@ -11770,12 +11714,8 @@ pub fn _mm512_cvtpd_pslo(v2: __m512d) -> __m512 {
 #[cfg_attr(test, assert_instr(vcvtpd2ps))]
 pub fn _mm512_mask_cvtpd_pslo(src: __m512, k: __mmask8, v2: __m512d) -> __m512 {
     unsafe {
-        let r: f32x8 = vcvtpd2ps(
-            v2.as_f64x8(),
-            _mm512_castps512_ps256(src).as_f32x8(),
-            k,
-            _MM_FROUND_CUR_DIRECTION,
-        );
+        let r = simd_cast(v2);
+        let r = simd_select_bitmask(k, r, _mm512_castps512_ps256(src).as_f32x8());
         simd_shuffle!(
             r,
             f32x8::ZERO,
