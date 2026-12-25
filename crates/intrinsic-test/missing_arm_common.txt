@@ -1,5 +1,4 @@
 # Implemented in Clang and stdarch for A64 only even though CSV claims A32 support
-vaddq_p64
 vbsl_p64
 vbslq_p64
 vceq_p64
@@ -318,3 +317,21 @@ vdot_laneq_s32
 vdot_laneq_u32
 vdotq_laneq_s32
 vdotq_laneq_u32
+
+# Supported in Clang A32, not yet in std::arch::arm
+vqrdmlah_lane_s16
+vqrdmlah_lane_s32
+vqrdmlah_s16
+vqrdmlah_s32
+vqrdmlahq_lane_s16
+vqrdmlahq_lane_s32
+vqrdmlahq_s16
+vqrdmlahq_s32
+vqrdmlsh_lane_s16
+vqrdmlsh_lane_s32
+vqrdmlsh_s16
+vqrdmlsh_s32
+vqrdmlshq_lane_s16
+vqrdmlshq_lane_s32
+vqrdmlshq_s16
+vqrdmlshq_s32
