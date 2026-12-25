@@ -206,24 +206,6 @@ pub fn vaddq_f64(a: float64x2_t, b: float64x2_t) -> float64x2_t {
 #[target_feature(enable = "neon")]
 #[cfg_attr(test, assert_instr(add))]
 #[stable(feature = "neon_intrinsics", since = "1.59.0")]
-pub fn vadd_s64(a: int64x1_t, b: int64x1_t) -> int64x1_t {
-    unsafe { simd_add(a, b) }
-}
-
-/// Vector add.
-#[inline]
-#[target_feature(enable = "neon")]
-#[cfg_attr(test, assert_instr(add))]
-#[stable(feature = "neon_intrinsics", since = "1.59.0")]
-pub fn vadd_u64(a: uint64x1_t, b: uint64x1_t) -> uint64x1_t {
-    unsafe { simd_add(a, b) }
-}
-
-/// Vector add.
-#[inline]
-#[target_feature(enable = "neon")]
-#[cfg_attr(test, assert_instr(add))]
-#[stable(feature = "neon_intrinsics", since = "1.59.0")]
 pub fn vaddd_s64(a: i64, b: i64) -> i64 {
     a.wrapping_add(b)
 }
@@ -443,21 +425,63 @@ mod tests {
     }
 
     #[simd_test(enable = "neon")]
-    fn test_vadd_s64() {
-        let a = i64x1::from_array([1]);
-        let b = i64x1::from_array([8]);
-        let e = i64x1::from_array([9]);
-        let r = i64x1::from(vadd_s64(a.into(), b.into()));
-        assert_eq!(r, e);
+    #[cfg_attr(miri, ignore)] // uses unsupported vendor intrinsics
+    fn test_vld2q_dup_s64() {
+        let data: [i64; 2] = [10, 20];
+        let r = unsafe { vld2q_dup_s64(data.as_ptr()) };
+        assert_eq!(i64x2::from(r.0), i64x2::new(10, 10));
+        assert_eq!(i64x2::from(r.1), i64x2::new(20, 20));
     }
 
     #[simd_test(enable = "neon")]
-    fn test_vadd_u64() {
-        let a = u64x1::from_array([1]);
-        let b = u64x1::from_array([8]);
-        let e = u64x1::from_array([9]);
-        let r = u64x1::from(vadd_u64(a.into(), b.into()));
-        assert_eq!(r, e);
+    #[cfg_attr(miri, ignore)] // uses unsupported vendor intrinsics
+    fn test_vld2q_dup_u64() {
+        let data: [u64; 2] = [10, 20];
+        let r = unsafe { vld2q_dup_u64(data.as_ptr()) };
+        assert_eq!(u64x2::from(r.0), u64x2::new(10, 10));
+        assert_eq!(u64x2::from(r.1), u64x2::new(20, 20));
+    }
+
+    #[simd_test(enable = "neon")]
+    #[cfg_attr(miri, ignore)] // uses unsupported vendor intrinsics
+    fn test_vld3q_dup_s64() {
+        let data: [i64; 3] = [10, 20, 30];
+        let r = unsafe { vld3q_dup_s64(data.as_ptr()) };
+        assert_eq!(i64x2::from(r.0), i64x2::new(10, 10));
+        assert_eq!(i64x2::from(r.1), i64x2::new(20, 20));
+        assert_eq!(i64x2::from(r.2), i64x2::new(30, 30));
+    }
+
+    #[simd_test(enable = "neon")]
+    #[cfg_attr(miri, ignore)] // uses unsupported vendor intrinsics
+    fn test_vld3q_dup_u64() {
+        let data: [u64; 3] = [10, 20, 30];
+        let r = unsafe { vld3q_dup_u64(data.as_ptr()) };
+        assert_eq!(u64x2::from(r.0), u64x2::new(10, 10));
+        assert_eq!(u64x2::from(r.1), u64x2::new(20, 20));
+        assert_eq!(u64x2::from(r.2), u64x2::new(30, 30));
+    }
+
+    #[simd_test(enable = "neon")]
+    #[cfg_attr(miri, ignore)] // uses unsupported vendor intrinsics
+    fn test_vld4q_dup_s64() {
+        let data: [i64; 4] = [10, 20, 30, 40];
+        let r = unsafe { vld4q_dup_s64(data.as_ptr()) };
+        assert_eq!(i64x2::from(r.0), i64x2::new(10, 10));
+        assert_eq!(i64x2::from(r.1), i64x2::new(20, 20));
+        assert_eq!(i64x2::from(r.2), i64x2::new(30, 30));
+        assert_eq!(i64x2::from(r.3), i64x2::new(40, 40));
+    }
+
+    #[simd_test(enable = "neon")]
+    #[cfg_attr(miri, ignore)] // uses unsupported vendor intrinsics
+    fn test_vld4q_dup_u64() {
+        let data: [u64; 4] = [10, 20, 30, 40];
+        let r = unsafe { vld4q_dup_u64(data.as_ptr()) };
+        assert_eq!(u64x2::from(r.0), u64x2::new(10, 10));
+        assert_eq!(u64x2::from(r.1), u64x2::new(20, 20));
+        assert_eq!(u64x2::from(r.2), u64x2::new(30, 30));
+        assert_eq!(u64x2::from(r.3), u64x2::new(40, 40));
     }
 
     #[simd_test(enable = "neon")]

@@ -14518,6 +14518,7 @@ intrinsics:
       - ['vadd_s32', 'int32x2_t', 'vadd', 'add']
       - ['vaddq_s32', 'int32x4_t', 'vadd', 'add']
       - ['vaddq_s64', 'int64x2_t', 'vadd', 'add']
+      - ['vadd_s64', 'int64x1_t', 'vadd', 'add']
       - ['vadd_f32', 'float32x2_t', 'vadd', 'fadd']
       - ['vaddq_f32', 'float32x4_t', 'vadd', 'fadd']
       - ['vadd_u8', 'uint8x8_t', 'vadd', 'add']
@@ -14527,8 +14528,36 @@ intrinsics:
       - ['vadd_u32', 'uint32x2_t', 'vadd', 'add']
       - ['vaddq_u32', 'uint32x4_t', 'vadd', 'add']
       - ['vaddq_u64', 'uint64x2_t', 'vadd', 'add']
+      - ['vadd_u64', 'uint64x1_t', 'vadd', 'add']
     compose:
       - FnCall: ['simd_add', [a, b]]
+
+  - name: "vqdmulh{neon_type[0].lane_nox}"
+    doc: "Vector saturating doubling multiply high by scalar"
+    arguments: ["a: {neon_type[0]}", "b: {neon_type[1]}"]
+    return_type: "{neon_type[0]}"
+    attr:
+      - *neon-v7
+      - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [vqdmulh, 'LANE = 0']]}]]
+      - FnCall: [cfg_attr, [*neon-target-aarch64-arm64ec, {FnCall: [assert_instr, [sqdmulh, 'LANE = 0']]}]]
+      - FnCall: [rustc_legacy_const_generics, ['2']]
+      - *neon-not-arm-stable
+      - *neon-cfg-arm-unstable
+    static_defs: ['const LANE: i32']
+    safety: safe
+    types:
+      - [int16x4_t, int16x4_t, '2']
+      - [int16x8_t, int16x4_t, '2']
+      - [int32x2_t, int32x2_t, '1']
+      - [int32x4_t, int32x2_t, '1']
+    compose:
+      - FnCall: [static_assert_uimm_bits!, [LANE, "{type[2]}"]]
+      - FnCall:
+          - "vqdmulh{neon_type[0].no}"
+          - - a
+            - FnCall:
+                - "vdup{neon_type[0].N}"
+                - - FnCall: ['vget{neon_type[1].lane_nox}', [b], [LANE]]
 
   - name: "{type[0]}"
     doc: "Add Long (vector)."
