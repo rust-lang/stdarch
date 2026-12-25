@@ -3229,10 +3229,10 @@ mod sealed {
 
     impl_vec_shift_octect! { [VectorSro vec_sro] (vsro) }
 
-    test_impl! { vec_vcntlzb(a: vector_signed_char) -> vector_signed_char [simd_ctlz, vclzb] }
-    test_impl! { vec_vcntlzh(a: vector_signed_short) -> vector_signed_short [simd_ctlz, vclzh] }
-    test_impl! { vec_vcntlzw(a: vector_signed_int) -> vector_signed_int [simd_ctlz, vclzw] }
-    test_impl! { vec_vcntlzd(a: vector_signed_long) -> vector_signed_long [simd_ctlz, vclzd] }
+    test_impl! { "power8-altivec", vec_vcntlzb(a: vector_signed_char) -> vector_signed_char [simd_ctlz, vclzb] }
+    test_impl! { "power8-altivec", vec_vcntlzh(a: vector_signed_short) -> vector_signed_short [simd_ctlz, vclzh] }
+    test_impl! { "power8-altivec", vec_vcntlzw(a: vector_signed_int) -> vector_signed_int [simd_ctlz, vclzw] }
+    test_impl! { "power8-altivec", vec_vcntlzd(a: vector_signed_long) -> vector_signed_long [simd_ctlz, vclzd] }
 
     #[unstable(feature = "stdarch_powerpc", issue = "111145")]
     pub trait VectorCntlz {
