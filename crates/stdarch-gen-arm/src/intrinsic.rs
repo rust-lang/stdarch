@@ -812,6 +812,14 @@ pub enum UnsafetyComment {
     Neon,
     NoProvenance(String),
     PointerWrite(String),
+    ReadUnaligned {
+        pointer: String,
+        value_type: WildString,
+    },
+    WriteUnaligned {
+        pointer: String,
+        value_type: WildString,
+    },
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -883,6 +891,21 @@ impl fmt::Display for UnsafetyComment {
             Self::PointerWrite(arg) => write!(
                 f,
                 "The pointer in `{arg}` must satisfy the requirements of [`core::ptr::write`]."
+            ),
+            Self::ReadUnaligned {
+                pointer,
+                value_type,
+            } => write!(
+                f,
+                "`{pointer}` must be valid for reading `size_of::<{value_type}>()` bytes and \
+                point to a properly initialized `{value_type}` value. See [`core::ptr::read_unaligned`] for details."
+            ),
+            Self::WriteUnaligned {
+                pointer,
+                value_type,
+            } => write!(
+                f,
+                "`{pointer}` must be valid for writing `size_of::<{value_type}>()` bytes. See [`core::ptr::write_unaligned`] for details."
             ),
             Self::UnpredictableOnFault => write!(
                 f,
@@ -1449,6 +1472,18 @@ impl Intrinsic {
 
         if let Some(doc) = &mut self.doc {
             doc.build_acle(ctx.local)?
+        }
+
+        if let Some(Safety::Unsafe(comments)) = &mut self.safety {
+            for comment in comments {
+                match comment {
+                    UnsafetyComment::ReadUnaligned { value_type, .. }
+                    | UnsafetyComment::WriteUnaligned { value_type, .. } => {
+                        value_type.build(ctx.local, TypeRepr::Rust)?;
+                    }
+                    _ => {}
+                }
+            }
         }
 
         // Add arguments to variable tracking
