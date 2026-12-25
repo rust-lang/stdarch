@@ -13,6 +13,7 @@
     proc_macro_hygiene,
     stmt_expr_attributes,
     core_intrinsics,
+    intrinsics,
     no_core,
     fmt_helpers_for_derive,
     rustc_attrs,
@@ -52,7 +53,13 @@
     any(target_arch = "powerpc", target_arch = "powerpc64"),
     feature(powerpc_ppcf128)
 )]
-#![cfg_attr(any(target_arch = "x86", target_arch = "x86_64"), feature(x87_f80))]
+#![cfg_attr(
+    any(target_arch = "x86", target_arch = "x86_64"),
+    feature(
+        x87_f80,
+        stdarch_const_x86, // until https://github.com/rust-lang/rust/pull/167344 is merged
+    )
+)]
 #![cfg_attr(
     test,
     feature(
