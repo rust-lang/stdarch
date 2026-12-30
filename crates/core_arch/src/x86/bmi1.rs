@@ -185,7 +185,7 @@ mod tests {
 
     #[simd_test(enable = "bmi1")]
     const fn test_blsr_u32() {
-        // TODO: test the behavior when the input is `0`.
+        assert_eq!(_blsr_u32(0), 0);
         let r = _blsr_u32(0b0011_0000u32);
         assert_eq!(r, 0b0010_0000u32);
     }
