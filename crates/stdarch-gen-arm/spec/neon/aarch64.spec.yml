@@ -1764,6 +1764,8 @@ intrinsics:
     types:
       - ["f32", "i32", 's_s32_f32']
       - ["f64", "i64", 'd_s64_f64']
+      - ["f64", "i32", 'd_s32_f64']
+      - ["f32", "i64", 's_s64_f32']
     compose:
       - LLVMLink:
           name: "vcvta{type[2]}"
@@ -1827,6 +1829,8 @@ intrinsics:
     types:
       - ["f32", "u32", 's_u32_f32']
       - ["f64", "u64", 'd_u64_f64']
+      - ["f64", "u32", 'd_u32_f64']
+      - ["f32", "u64", 's_u64_f32']
     compose:
       - LLVMLink:
           name: "vcvta{type[2]}"
