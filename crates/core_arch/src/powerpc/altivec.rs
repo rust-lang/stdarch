@@ -1395,7 +1395,7 @@ mod sealed {
     impl_vec_trait! { [VectorAndc vec_andc]+ 2b (andc) }
 
     #[inline]
-    #[target_feature(enable = "altivec")]
+    #[target_feature(enable = "power8-altivec")]
     #[cfg_attr(all(test, not(target_feature = "vsx")), assert_instr(vorc))]
     #[cfg_attr(all(test, target_feature = "vsx"), assert_instr(xxlorc))]
     unsafe fn orc(a: vector_signed_char, b: vector_signed_char) -> vector_signed_char {
@@ -3924,7 +3924,7 @@ where
 /// ## Result value
 /// r is the bitwise OR of a and the bitwise complement of b.
 #[inline]
-#[target_feature(enable = "altivec")]
+#[target_feature(enable = "power8-altivec")]
 #[unstable(feature = "stdarch_powerpc", issue = "111145")]
 pub unsafe fn vec_orc<T, U>(a: T, b: U) -> <T as sealed::VectorOrc<U>>::Result
 where
