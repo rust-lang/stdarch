@@ -2426,7 +2426,8 @@ mod sealed {
 
     #[inline]
     #[target_feature(enable = "altivec")]
-    #[cfg_attr(test, assert_instr(xvaddsp))]
+    #[cfg_attr(all(test, not(target_feature = "vsx")), assert_instr(vaddfp))]
+    #[cfg_attr(all(test, target_feature = "vsx"), assert_instr(xvaddsp))]
     pub unsafe fn vec_add_float_float(a: vector_float, b: vector_float) -> vector_float {
         simd_add(a, b)
     }
