@@ -70,7 +70,7 @@ mod sealed {
     #[inline]
     #[target_feature(enable = "vsx")]
     #[cfg_attr(all(test, target_endian = "little"), assert_instr(xxmrgld, dm = 0x0))]
-    #[cfg_attr(all(test, target_endian = "big"), assert_instr(xxspltd, dm = 0x0))]
+    #[cfg_attr(all(test, target_endian = "big"), assert_instr(xxmrghd, dm = 0x0))]
     unsafe fn xxpermdi(a: vector_signed_long, b: vector_signed_long, dm: u8) -> vector_signed_long {
         let a: i64x2 = transmute(a);
         let b: i64x2 = transmute(b);
