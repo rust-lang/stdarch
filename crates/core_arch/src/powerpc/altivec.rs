@@ -1936,7 +1936,8 @@ mod sealed {
 
     #[inline]
     #[target_feature(enable = "altivec")]
-    #[cfg_attr(test, assert_instr(xvnmsubasp))]
+    #[cfg_attr(all(test, not(target_feature = "vsx")), assert_instr(vnmsubfp))]
+    #[cfg_attr(all(test, target_feature = "vsx"), assert_instr(xvnmsubasp))]
     pub unsafe fn vec_vnmsubfp(a: vector_float, b: vector_float, c: vector_float) -> vector_float {
         simd_neg(simd_fma(a, b, simd_neg(c)))
     }
