@@ -1,11 +1,14 @@
 macro_rules! test_impl {
-    ($fun:ident ($($v:ident : $ty:ty),*) -> $r:ty [$call:ident, $instr:ident]) => {
+    ($tf:literal, $fun:ident ($($v:ident : $ty:ty),*) -> $r:ty [$call:ident, $instr:ident]) => {
         #[inline]
-        #[target_feature(enable = "altivec")]
+        #[target_feature(enable = $tf)]
         #[cfg_attr(test, assert_instr($instr))]
         pub unsafe fn $fun ($($v : $ty),*) -> $r {
             $call ($($v),*)
         }
+    };
+    ($fun:ident ($($v:ident : $ty:ty),*) -> $r:ty [$call:ident, $instr:ident]) => {
+        test_impl! { "altivec", $fun ($($v : $ty),*) -> $r [$call, $instr] }
     };
     ($fun:ident ($($v:ident : $ty:ty),*) -> $r:ty [$call:ident, $instr_altivec:ident / $instr_vsx:ident]) => {
         test_impl! { $fun ($($v : $ty),*) -> $r [$call, $instr_altivec / $instr_vsx / $instr_vsx] }
