@@ -6239,6 +6239,38 @@ pub fn vcvtas_s32_f32(a: f32) -> i32 {
     unsafe { _vcvtas_s32_f32(a) }
 }
 #[doc = "Floating-point convert to integer, rounding to nearest with ties to away"]
+#[doc = "[Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtas_s64_f32)"]
+#[inline]
+#[target_feature(enable = "neon")]
+#[cfg_attr(test, assert_instr(fcvtas))]
+#[stable(feature = "neon_intrinsics", since = "1.59.0")]
+pub fn vcvtas_s64_f32(a: f32) -> i64 {
+    unsafe extern "llvm-intrinsic" {
+        #[cfg_attr(
+            any(target_arch = "aarch64", target_arch = "arm64ec"),
+            link_name = "llvm.aarch64.neon.fcvtas.i64.f32"
+        )]
+        fn _vcvtas_s64_f32(a: f32) -> i64;
+    }
+    unsafe { _vcvtas_s64_f32(a) }
+}
+#[doc = "Floating-point convert to integer, rounding to nearest with ties to away"]
+#[doc = "[Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtad_s32_f64)"]
+#[inline]
+#[target_feature(enable = "neon")]
+#[cfg_attr(test, assert_instr(fcvtas))]
+#[stable(feature = "neon_intrinsics", since = "1.59.0")]
+pub fn vcvtad_s32_f64(a: f64) -> i32 {
+    unsafe extern "llvm-intrinsic" {
+        #[cfg_attr(
+            any(target_arch = "aarch64", target_arch = "arm64ec"),
+            link_name = "llvm.aarch64.neon.fcvtas.i32.f64"
+        )]
+        fn _vcvtad_s32_f64(a: f64) -> i32;
+    }
+    unsafe { _vcvtad_s32_f64(a) }
+}
+#[doc = "Floating-point convert to integer, rounding to nearest with ties to away"]
 #[doc = "[Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtad_s64_f64)"]
 #[inline]
 #[target_feature(enable = "neon")]
@@ -6269,6 +6301,38 @@ pub fn vcvtas_u32_f32(a: f32) -> u32 {
         fn _vcvtas_u32_f32(a: f32) -> u32;
     }
     unsafe { _vcvtas_u32_f32(a) }
+}
+#[doc = "Floating-point convert to integer, rounding to nearest with ties to away"]
+#[doc = "[Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtas_u64_f32)"]
+#[inline]
+#[target_feature(enable = "neon")]
+#[cfg_attr(test, assert_instr(fcvtau))]
+#[stable(feature = "neon_intrinsics", since = "1.59.0")]
+pub fn vcvtas_u64_f32(a: f32) -> u64 {
+    unsafe extern "llvm-intrinsic" {
+        #[cfg_attr(
+            any(target_arch = "aarch64", target_arch = "arm64ec"),
+            link_name = "llvm.aarch64.neon.fcvtau.i64.f32"
+        )]
+        fn _vcvtas_u64_f32(a: f32) -> u64;
+    }
+    unsafe { _vcvtas_u64_f32(a) }
+}
+#[doc = "Floating-point convert to integer, rounding to nearest with ties to away"]
+#[doc = "[Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtad_u32_f64)"]
+#[inline]
+#[target_feature(enable = "neon")]
+#[cfg_attr(test, assert_instr(fcvtau))]
+#[stable(feature = "neon_intrinsics", since = "1.59.0")]
+pub fn vcvtad_u32_f64(a: f64) -> u32 {
+    unsafe extern "llvm-intrinsic" {
+        #[cfg_attr(
+            any(target_arch = "aarch64", target_arch = "arm64ec"),
+            link_name = "llvm.aarch64.neon.fcvtau.i32.f64"
+        )]
+        fn _vcvtad_u32_f64(a: f64) -> u32;
+    }
+    unsafe { _vcvtad_u32_f64(a) }
 }
 #[doc = "Floating-point convert to integer, rounding to nearest with ties to away"]
 #[doc = "[Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtad_u64_f64)"]

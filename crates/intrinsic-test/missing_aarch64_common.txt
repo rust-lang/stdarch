@@ -82,8 +82,6 @@ svluti4_lane_u16
 svluti4_lane_u16_x2
 
 # Not implemented in stdarch yet
-vcvtad_s32_f64
-vcvtad_u32_f64
 vcvtd_s32_f64
 vcvtd_u32_f64
 vcvtmd_s32_f64
@@ -94,8 +92,6 @@ vcvtpd_s32_f64
 vcvtpd_u32_f64
 vcvts_s64_f32
 vcvts_u64_f32
-vcvtas_s64_f32
-vcvtas_u64_f32
 vcvtms_s64_f32
 vcvtms_u64_f32
 vcvtns_s64_f32

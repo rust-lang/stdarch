@@ -1092,6 +1092,36 @@ mod tests {
         test_vld3q_lane_u64(u64, 6, 1, uint64x2x3_t, vst3q_lane_u64, vld3q_lane_u64);
         test_vld4q_lane_u64(u64, 8, 1, uint64x2x4_t, vst4q_lane_u64, vld4q_lane_u64);
     }
+
+    #[simd_test(enable = "neon")]
+    fn test_vcvtad_s32_f64() {
+        assert_eq!(vcvtad_s32_f64(1.4), 1);
+        assert_eq!(vcvtad_s32_f64(1.5), 2);
+        assert_eq!(vcvtad_s32_f64(-1.4), -1);
+        assert_eq!(vcvtad_s32_f64(-1.5), -2);
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vcvtad_u32_f64() {
+        assert_eq!(vcvtad_u32_f64(1.4), 1);
+        assert_eq!(vcvtad_u32_f64(1.5), 2);
+        assert_eq!(vcvtad_u32_f64(2.5), 3);
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vcvtas_s64_f32() {
+        assert_eq!(vcvtas_s64_f32(1.4), 1);
+        assert_eq!(vcvtas_s64_f32(1.5), 2);
+        assert_eq!(vcvtas_s64_f32(-1.4), -1);
+        assert_eq!(vcvtas_s64_f32(-1.5), -2);
+    }
+
+    #[simd_test(enable = "neon")]
+    fn test_vcvtas_u64_f32() {
+        assert_eq!(vcvtas_u64_f32(1.4), 1);
+        assert_eq!(vcvtas_u64_f32(1.5), 2);
+        assert_eq!(vcvtas_u64_f32(2.5), 3);
+    }
 }
 
 #[cfg(test)]
