@@ -309,13 +309,14 @@ jobs:
             cc: gcc
     env:
       MATRIX_CC: ${{ matrix.cc }}
+      MATRIX_TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Install Rust
         run: |
           rustup update nightly --no-self-update
           rustup default nightly
-      - run: rustup target add ${{ matrix.target }}
+      - run: rustup target add ${MATRIX_TARGET}
         if: ${{ (matrix.build_std || false) == false }}
       - run: |
           rustup component add rust-src
@@ -325,7 +326,7 @@ jobs:
 
       # Configure some env vars based on matrix configuration
       - run: echo "PROFILE=${{ matrix.profile }}" >> $GITHUB_ENV
-      - run: ./ci/intrinsic-test-docker.sh ${{ matrix.target }} ${MATRIX_CC}
+      - run: ./ci/intrinsic-test-docker.sh ${MATRIX_TARGET} ${MATRIX_CC}
         if: ${{ !startsWith(matrix.target, 'thumb') }}
         env:
           TARGET: ${{ matrix.target }}
