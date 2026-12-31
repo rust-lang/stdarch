@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Install Rust
         run: rustup update nightly --no-self-update && rustup default nightly
       - run: ci/style.sh
@@ -21,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Install Rust
         run: rustup update nightly --no-self-update && rustup default nightly
       - run: ci/dox.sh
@@ -33,6 +37,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Install Rust
         run: rustup update nightly --no-self-update && rustup default nightly
       - run: cargo test --manifest-path crates/stdarch-verify/Cargo.toml
@@ -222,9 +228,13 @@ jobs:
               os: ubuntu-latest
             build_std: true
             norun: true
-
+    env:
+      MATRIX_PROFILE: ${{ matrix.profile }}
+      MATRIX_TARGET_TUPLE: ${{ matrix.target.tuple }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Install Rust
         run: |
           rustup update nightly --no-self-update
@@ -233,7 +243,7 @@ jobs:
 
       - run: rustup component add rustfmt
 
-      - run: rustup target add ${{ matrix.target.tuple }}
+      - run: rustup target add ${MATRIX_TARGET_TUPLE}
         shell: bash
         if: matrix.build_std == '' && matrix.target.tuple != 'amdgcn-amd-amdhsa'
       - run: |
@@ -248,7 +258,7 @@ jobs:
         if: matrix.target.tuple == 'amdgcn-amd-amdhsa'
 
       # Configure some env vars based on matrix configuration
-      - run: echo "PROFILE=${{matrix.profile}}" >> $GITHUB_ENV
+      - run: echo "PROFILE=${MATRIX_PROFILE}" >> $GITHUB_ENV
         shell: bash
       - run: echo "NORUN=1" >> $GITHUB_ENV
         shell: bash
@@ -271,7 +281,7 @@ jobs:
           TARGET: ${{ matrix.target.tuple }}
 
       # ... while Linux goes to `run-docker.sh`
-      - run: ./ci/run-docker.sh ${{ matrix.target.tuple }}
+      - run: ./ci/run-docker.sh ${MATRIX_TARGET_TUPLE}
         shell: bash
         if: matrix.target.os == 'ubuntu-latest' && !startsWith(matrix.target.tuple, 'thumb')
         env:
@@ -307,13 +317,18 @@ jobs:
         exclude:
           - target: armv7-unknown-linux-gnueabihf
             cc: gcc
+    env:
+      MATRIX_CC: ${{ matrix.cc }}
+      MATRIX_TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Install Rust
         run: |
           rustup update nightly --no-self-update
           rustup default nightly
-      - run: rustup target add ${{ matrix.target }}
+      - run: rustup target add ${MATRIX_TARGET}
         if: ${{ (matrix.build_std || false) == false }}
       - run: |
           rustup component add rust-src
@@ -322,8 +337,8 @@ jobs:
       - run: rustup component add rustfmt
 
       # Configure some env vars based on matrix configuration
-      - run: echo "PROFILE=${{ matrix.profile }}" >> $GITHUB_ENV
-      - run: ./ci/intrinsic-test-docker.sh ${{ matrix.target }} ${{ matrix.cc }}
+      - run: echo "PROFILE=${MATRIX_PROFILE}" >> $GITHUB_ENV
+      - run: ./ci/intrinsic-test-docker.sh ${MATRIX_TARGET} ${MATRIX_CC}
         if: ${{ !startsWith(matrix.target, 'thumb') }}
         env:
           TARGET: ${{ matrix.target }}
@@ -337,6 +352,8 @@ jobs:
       STDARCH_GEN_MODE: check
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Install Rust
         run: rustup update nightly && rustup default nightly && rustup component add rustfmt
       - name: Check arm spec
@@ -366,6 +383,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
       - name: Install Rust
         run: rustup update nightly && rustup default nightly && rustup component add miri
       - name: Run miri tests
@@ -397,6 +416,8 @@ jobs:
       - name: Conclusion
         run: |
           # Print the dependent jobs to see them in the CI log
-          jq -C <<< '${{ toJson(needs) }}'
+          jq -C <<< "${JSON_NEEDS}"
           # Check if all jobs that we depend on (in the needs array) were successful.
-          jq --exit-status 'all(.result == "success")' <<< '${{ toJson(needs) }}'
+          jq --exit-status 'all(.result == "success")' <<< "${JSON_NEEDS}"
+        env:
+          JSON_NEEDS: ${{ toJson(needs) }}
