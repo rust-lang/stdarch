@@ -101,6 +101,8 @@ attribute:
         - `non_temporal`
         - `neon`
         - `no_provenance: "<string>"`
+        - `read_unaligned: { pointer: <argument name>, value_type: <type or wildcard> }`
+        - `write_unaligned: { pointer: <argument name>, value_type: <type or wildcard> }`
 - `substitutions` (_Optional_)
     - Mappings of custom wildcard names to either `MatchSize` or `MatchKind` expressions
 - `types`
