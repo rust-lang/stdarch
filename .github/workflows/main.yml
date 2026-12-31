@@ -222,7 +222,8 @@ jobs:
               os: ubuntu-latest
             build_std: true
             norun: true
-
+    env:
+      MATRIX_PROFILE: ${{ matrix.profile }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Install Rust
@@ -248,7 +249,7 @@ jobs:
         if: matrix.target.tuple == 'amdgcn-amd-amdhsa'
 
       # Configure some env vars based on matrix configuration
-      - run: echo "PROFILE=${{matrix.profile}}" >> $GITHUB_ENV
+      - run: echo "PROFILE=${MATRIX_PROFILE}" >> $GITHUB_ENV
         shell: bash
       - run: echo "NORUN=1" >> $GITHUB_ENV
         shell: bash
@@ -325,7 +326,7 @@ jobs:
       - run: rustup component add rustfmt
 
       # Configure some env vars based on matrix configuration
-      - run: echo "PROFILE=${{ matrix.profile }}" >> $GITHUB_ENV
+      - run: echo "PROFILE=${MATRIX_PROFILE}" >> $GITHUB_ENV
       - run: ./ci/intrinsic-test-docker.sh ${MATRIX_TARGET} ${MATRIX_CC}
         if: ${{ !startsWith(matrix.target, 'thumb') }}
         env:
