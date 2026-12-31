@@ -34175,7 +34175,7 @@ pub fn vmlsl_u32(a: uint64x2_t, b: uint32x2_t, c: uint32x2_t) -> uint64x2_t {
 )]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -34204,7 +34204,7 @@ pub fn vmmlaq_s32(a: int32x4_t, b: int8x16_t, c: int8x16_t) -> int32x4_t {
 )]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -70623,7 +70623,7 @@ pub fn vsubw_u32(a: uint64x2_t, b: uint32x2_t) -> uint64x2_t {
 #[rustc_legacy_const_generics(3)]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -70652,7 +70652,7 @@ pub fn vsudot_lane_s32<const LANE: i32>(a: int32x2_t, b: int8x8_t, c: uint8x8_t)
 #[rustc_legacy_const_generics(3)]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -70679,7 +70679,14 @@ pub fn vsudotq_lane_s32<const LANE: i32>(a: int32x4_t, b: int8x16_t, c: uint8x8_
     assert_instr(sudot, LANE = 3)
 )]
 #[rustc_legacy_const_generics(3)]
-#[unstable(feature = "stdarch_neon_i8mm", issue = "117223")]
+#[cfg_attr(
+    not(target_arch = "arm"),
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
+)]
+#[cfg_attr(
+    target_arch = "arm",
+    unstable(feature = "stdarch_arm_neon_intrinsics", issue = "111800")
+)]
 pub fn vsudot_laneq_s32<const LANE: i32>(a: int32x2_t, b: int8x8_t, c: uint8x16_t) -> int32x2_t {
     static_assert_uimm_bits!(LANE, 2);
     let c = vreinterpretq_u32_u8(c);
@@ -70701,7 +70708,14 @@ pub fn vsudot_laneq_s32<const LANE: i32>(a: int32x2_t, b: int8x8_t, c: uint8x16_
     assert_instr(sudot, LANE = 3)
 )]
 #[rustc_legacy_const_generics(3)]
-#[unstable(feature = "stdarch_neon_i8mm", issue = "117223")]
+#[cfg_attr(
+    not(target_arch = "arm"),
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
+)]
+#[cfg_attr(
+    target_arch = "arm",
+    unstable(feature = "stdarch_arm_neon_intrinsics", issue = "111800")
+)]
 pub fn vsudotq_laneq_s32<const LANE: i32>(a: int32x4_t, b: int8x16_t, c: uint8x16_t) -> int32x4_t {
     static_assert_uimm_bits!(LANE, 2);
     let c = vreinterpretq_u32_u8(c);
@@ -72994,7 +73008,7 @@ pub fn vtstq_u32(a: uint32x4_t, b: uint32x4_t) -> uint32x4_t {
 #[rustc_legacy_const_generics(3)]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -73019,7 +73033,7 @@ pub fn vusdot_lane_s32<const LANE: i32>(a: int32x2_t, b: uint8x8_t, c: int8x8_t)
 #[rustc_legacy_const_generics(3)]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -73042,7 +73056,14 @@ pub fn vusdotq_lane_s32<const LANE: i32>(a: int32x4_t, b: uint8x16_t, c: int8x8_
     assert_instr(usdot, LANE = 3)
 )]
 #[rustc_legacy_const_generics(3)]
-#[unstable(feature = "stdarch_neon_i8mm", issue = "117223")]
+#[cfg_attr(
+    not(target_arch = "arm"),
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
+)]
+#[cfg_attr(
+    target_arch = "arm",
+    unstable(feature = "stdarch_arm_neon_intrinsics", issue = "111800")
+)]
 pub fn vusdot_laneq_s32<const LANE: i32>(a: int32x2_t, b: uint8x8_t, c: int8x16_t) -> int32x2_t {
     static_assert_uimm_bits!(LANE, 2);
     let c = vreinterpretq_s32_s8(c);
@@ -73060,7 +73081,14 @@ pub fn vusdot_laneq_s32<const LANE: i32>(a: int32x2_t, b: uint8x8_t, c: int8x16_
     assert_instr(usdot, LANE = 3)
 )]
 #[rustc_legacy_const_generics(3)]
-#[unstable(feature = "stdarch_neon_i8mm", issue = "117223")]
+#[cfg_attr(
+    not(target_arch = "arm"),
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
+)]
+#[cfg_attr(
+    target_arch = "arm",
+    unstable(feature = "stdarch_arm_neon_intrinsics", issue = "111800")
+)]
 pub fn vusdotq_laneq_s32<const LANE: i32>(a: int32x4_t, b: uint8x16_t, c: int8x16_t) -> int32x4_t {
     static_assert_uimm_bits!(LANE, 2);
     let c = vreinterpretq_s32_s8(c);
@@ -73084,7 +73112,7 @@ pub fn vusdotq_laneq_s32<const LANE: i32>(a: int32x4_t, b: uint8x16_t, c: int8x1
 )]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -73118,7 +73146,7 @@ pub fn vusdot_s32(a: int32x2_t, b: uint8x8_t, c: int8x8_t) -> int32x2_t {
 )]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -73158,7 +73186,7 @@ pub fn vusdot_s32(a: int32x2_t, b: uint8x8_t, c: int8x8_t) -> int32x2_t {
 )]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -73192,7 +73220,7 @@ pub fn vusdotq_s32(a: int32x4_t, b: uint8x16_t, c: int8x16_t) -> int32x4_t {
 )]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",
@@ -73229,7 +73257,7 @@ pub fn vusdotq_s32(a: int32x4_t, b: uint8x16_t, c: int8x16_t) -> int32x4_t {
 )]
 #[cfg_attr(
     not(target_arch = "arm"),
-    unstable(feature = "stdarch_neon_i8mm", issue = "117223")
+    stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION")
 )]
 #[cfg_attr(
     target_arch = "arm",

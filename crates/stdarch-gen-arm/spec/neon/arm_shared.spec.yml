@@ -83,6 +83,10 @@ neon-not-arm-stable-fp16: &neon-not-arm-stable-fp16
 neon-not-arm-stable-dotprod: &neon-not-arm-stable-dotprod
   FnCall: [cfg_attr, [{ FnCall: [not, ['target_arch = "arm"']]}, {FnCall: [stable, ['feature = "stdarch_neon_dotprod"', 'since = "1.98.0"']]}]]
 
+# #[cfg_attr(not(target_arch = "arm"), stable(feature = "stdarch_neon_i8mm", since = "CURRENT_RUSTC_VERSION"))]
+neon-not-arm-stable-i8mm: &neon-not-arm-stable-i8mm
+  FnCall: [cfg_attr, [{ FnCall: [not, ['target_arch = "arm"']]}, {FnCall: [stable, ['feature = "stdarch_neon_i8mm"', 'since = "CURRENT_RUSTC_VERSION"']]}]]
+
 # #[cfg_attr(all(test, not(target_env = "msvc"))]
 msvc-disabled: &msvc-disabled
   FnCall: [all, [test, {FnCall: [not, ['target_env = "msvc"']]}]]
@@ -113,10 +117,6 @@ arm-fp16: &arm-fp16
 
 enable-fcma: &enable-fcma
   FnCall: [cfg_attr, [{ FnCall: [not, ['target_arch = "arm"']]}, { FnCall: [target_feature, ['enable = "fcma"']] }]]
-
-#[cfg_attr(not(target_arch = "arm"), unstable(feature = "stdarch_neon_i8mm", issue = "117223"))]
-neon-unstable-i8mm: &neon-unstable-i8mm
-  FnCall: [cfg_attr, [{ FnCall: [not, ['target_arch = "arm"']] }, { FnCall: [unstable, ['feature = "stdarch_neon_i8mm"', 'issue = "117223"']] } ]]
 
 arm-crc-unstable: &arm-crc-unstable
   FnCall: [cfg_attr, ['target_arch = "arm"', {FnCall: [unstable, ['feature = "stdarch_aarch32_crc32"', 'issue = "125085"']]}]]
@@ -6173,7 +6173,7 @@ intrinsics:
       - *neon-v8
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [vusdot]]}]]
       - FnCall: [cfg_attr, [*all-neon-target-aarch64-arm64ec-little-endian, {FnCall: [assert_instr, [usdot]]}]]
-      - *neon-unstable-i8mm
+      - *neon-not-arm-stable-i8mm
       - *neon-cfg-arm-unstable
     safety: safe
     big_endian_inverse: true
@@ -6199,7 +6199,7 @@ intrinsics:
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [vusdot, 'LANE = 0']]}]]
       - FnCall: [cfg_attr, [*neon-target-aarch64-arm64ec, {FnCall: [assert_instr, [usdot, 'LANE = 0']]}]]
       - FnCall: [rustc_legacy_const_generics, ['3']]
-      - *neon-unstable-i8mm
+      - *neon-not-arm-stable-i8mm
       - *neon-cfg-arm-unstable
     static_defs: ["const LANE: i32"]
     safety: safe
@@ -6226,7 +6226,7 @@ intrinsics:
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [vsudot, 'LANE = 0']]}]]
       - FnCall: [cfg_attr, [*all-neon-target-aarch64-arm64ec-little-endian, {FnCall: [assert_instr, [sudot, 'LANE = 0']]}]]
       - FnCall: [rustc_legacy_const_generics, ['3']]
-      - *neon-unstable-i8mm
+      - *neon-not-arm-stable-i8mm
       - *neon-cfg-arm-unstable
     static_defs: ["const LANE: i32"]
     safety: safe
@@ -7001,7 +7001,8 @@ intrinsics:
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [vusdot, 'LANE = 3']]}]]
       - FnCall: [cfg_attr, [*neon-target-aarch64-arm64ec, {FnCall: [assert_instr, [usdot, 'LANE = 3']]}]]
       - FnCall: [rustc_legacy_const_generics, ['3']]
-      - FnCall: [unstable, ['feature = "stdarch_neon_i8mm"', 'issue = "117223"']]
+      - *neon-not-arm-stable-i8mm
+      - *neon-cfg-arm-unstable
     static_defs: ["const LANE: i32"]
     safety: safe
     types:
@@ -7023,7 +7024,8 @@ intrinsics:
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [vsudot, 'LANE = 1']]}]]
       - FnCall: [cfg_attr, [*all-neon-target-aarch64-arm64ec-little-endian, {FnCall: [assert_instr, [sudot, 'LANE = 3']]}]]
       - FnCall: [rustc_legacy_const_generics, ['3']]
-      - FnCall: [unstable, ['feature = "stdarch_neon_i8mm"', 'issue = "117223"']]
+      - *neon-not-arm-stable-i8mm
+      - *neon-cfg-arm-unstable
     static_defs: ["const LANE: i32"]
     safety: safe
     types:
@@ -13605,7 +13607,7 @@ intrinsics:
       - *neon-v8
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [nop]]}]]
       - FnCall: [cfg_attr, [*neon-target-aarch64-arm64ec, {FnCall: [assert_instr, [smmla]]}]]
-      - *neon-unstable-i8mm
+      - *neon-not-arm-stable-i8mm
       - *neon-cfg-arm-unstable
     types:
       - [int32x4_t, int8x16_t]
@@ -13628,7 +13630,7 @@ intrinsics:
       - *neon-v8
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [nop]]}]]
       - FnCall: [cfg_attr, [*neon-target-aarch64-arm64ec, {FnCall: [assert_instr, [ummla]]}]]
-      - *neon-unstable-i8mm
+      - *neon-not-arm-stable-i8mm
       - *neon-cfg-arm-unstable
     types:
       - [uint32x4_t, uint8x16_t]
@@ -13651,7 +13653,7 @@ intrinsics:
       - *neon-v8
       - FnCall: [cfg_attr, [*test-is-arm, {FnCall: [assert_instr, [nop]]}]]
       - FnCall: [cfg_attr, [*neon-target-aarch64-arm64ec, {FnCall: [assert_instr, [usmmla]]}]]
-      - *neon-unstable-i8mm
+      - *neon-not-arm-stable-i8mm
       - *neon-cfg-arm-unstable
     types:
       - [int32x4_t, uint8x16_t, int8x16_t]
