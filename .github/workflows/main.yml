@@ -224,6 +224,7 @@ jobs:
             norun: true
     env:
       MATRIX_PROFILE: ${{ matrix.profile }}
+      MATRIX_TARGET_TUPLE: ${{ matrix.target.tuple }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Install Rust
@@ -234,7 +235,7 @@ jobs:
 
       - run: rustup component add rustfmt
 
-      - run: rustup target add ${{ matrix.target.tuple }}
+      - run: rustup target add ${MATRIX_TARGET_TUPLE}
         shell: bash
         if: matrix.build_std == '' && matrix.target.tuple != 'amdgcn-amd-amdhsa'
       - run: |
@@ -272,7 +273,7 @@ jobs:
           TARGET: ${{ matrix.target.tuple }}
 
       # ... while Linux goes to `run-docker.sh`
-      - run: ./ci/run-docker.sh ${{ matrix.target.tuple }}
+      - run: ./ci/run-docker.sh ${MATRIX_TARGET_TUPLE}
         shell: bash
         if: matrix.target.os == 'ubuntu-latest' && !startsWith(matrix.target.tuple, 'thumb')
         env:
